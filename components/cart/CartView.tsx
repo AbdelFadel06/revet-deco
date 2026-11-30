@@ -184,7 +184,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
 
             {/* Bouton : toujours ici, et aussi dans la barre fixe en bas sur mobile */}
             {orderButton(
-              'mt-5 flex min-h-13 items-center justify-center gap-2 bg-whatsapp px-5 py-3 font-semibold text-white transition hover:bg-whatsapp-dark aria-disabled:opacity-60',
+              'mt-5 flex min-h-13 items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 font-semibold text-white transition hover:bg-whatsapp-dark aria-disabled:opacity-60',
               'Commander sur WhatsApp',
             )}
             {!waUrl && (
@@ -251,7 +251,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
             <p className="font-serif text-2xl leading-tight text-brown-900">{formatPrice(totals.total)}</p>
           </div>
           {orderButton(
-            'flex min-h-12 flex-1 items-center justify-center gap-2 bg-whatsapp px-4 font-semibold text-white transition active:scale-[0.98] aria-disabled:opacity-60',
+            'flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 font-semibold text-white transition active:scale-[0.98] aria-disabled:opacity-60',
             'Commander',
           )}
         </div>

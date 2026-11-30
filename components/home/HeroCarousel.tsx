@@ -71,7 +71,6 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
     })
   }, [index, slow])
 
-  const current = slides[index]
 
   return (
     <section
@@ -133,13 +132,19 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
                     }}
                     muted
                     playsInline
+                    // Aucun bouton natif : ni contrôles, ni image dans l'image, ni diffusion.
+                    controls={false}
+                    disablePictureInPicture
+                    disableRemotePlayback
+                    controlsList="nodownload nofullscreen noremoteplayback"
+                    tabIndex={-1}
                     loop={paused || n === 1}
                     // Seules la vidéo affichée et la suivante se téléchargent ; rien sur réseau lent
                     // ni avant que le navigateur ait vérifié la connexion.
                     preload={!mounted || slow ? 'none' : i === index ? 'auto' : i === index + 1 ? 'metadata' : 'none'}
                     onEnded={() => !paused && goTo(i + 1)}
                     aria-label={s.alt ?? s.caption ?? 'Vidéo de réalisation'}
-                    className="absolute inset-0 size-full object-cover"
+                    className="hero-video absolute inset-0 size-full object-cover"
                   >
                     {/* AV1 d'abord (plus léger) ; H.264 lu partout. */}
                     {s.av1 && <source src={s.av1} type='video/mp4; codecs="av01.0.05M.10"' />}
@@ -160,37 +165,8 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
         <div className="pointer-events-auto max-w-2xl sm:max-w-xl">{children}</div>
       </div>
 
-      {/* Légende + points */}
-      {n > 0 && (
-        // Mobile : en haut à droite. Ordinateur : en bas à gauche (la vidéo occupe la droite).
-        <div className="absolute right-5 top-20 flex flex-col items-end gap-3 sm:bottom-10 sm:left-[max(2rem,calc((100vw-80rem)/2+2rem))] sm:right-auto sm:top-auto sm:flex-row-reverse sm:items-center">
-
-          {current?.caption && (
-            <p className="rounded-xl border border-white/40 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-              {current.caption}
-            </p>
-          )}
-          {n > 1 && (
-            <div className="flex gap-1">
-              {slides.map((s, i) => (
-                <button
-                  key={s._key}
-                  type="button"
-                  onClick={() => {
-                    setPaused(true)
-                    goTo(i)
-                  }}
-                  aria-label={`Diapositive ${i + 1}`}
-                  aria-current={i === index}
-                  className="flex h-6 w-7 items-center justify-center"
-                >
-                  <span className={`block h-1 rounded-full transition-all ${i === index ? 'w-6 bg-white' : 'w-3 bg-white/50'}`} />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      {/* Aucun contrôle par-dessus la vidéo (décision du 2026-11-30) : défilement automatique
+          et au doigt uniquement. */}
     </section>
   )
 }

@@ -131,7 +131,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <p className="mt-1 text-brown-700">Nos chantiers et des idées pour transformer votre intérieur.</p>
-            <RealisationGrid items={evenSlice(realisations.slice(0, 4))} />
+            <RealisationGrid items={realisations} layout="rail" moreHref="/realisations" />
           </section>
         )}
 

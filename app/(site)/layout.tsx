@@ -1,7 +1,7 @@
 import { CartHydrator } from '@/components/cart/CartHydrator'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-// Barre fixe « Voir le panier » désactivée (2026-11-30) : décommenter ici et dans QuestionButton pour la remettre.
+// Bande brune fixe en bas (mobile) retirée le 2026-11-30 : décommenter ici et dans QuestionButton pour la remettre.
 // import { MobileCartBar } from '@/components/layout/MobileCartBar'
 import { NavigationTracker } from '@/components/layout/NavigationTracker'
 import { Toaster } from '@/components/ui/Toaster'

@@ -154,7 +154,7 @@ export const HOME_QUERY = defineQuery(`{
       "familySlug": family->slug.current
     },
   "realisations": *[${VISIBLE_REALISATION}]
-    | order(date desc, _createdAt desc)[0...5]{${REALISATION_CARD}}
+    | order(date desc, _createdAt desc)[0...8]{${REALISATION_CARD}}
 }`)
 
 // --- Catégorie -------------------------------------------------------------

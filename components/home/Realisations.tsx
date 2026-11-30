@@ -34,6 +34,12 @@ const PlayIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
+/** Première vidéo d'une réalisation (aperçu animé de la carte). */
+function firstVideo(r: Realisation) {
+  for (const m of r.media) if (m._type === 'realisationVideo') return m
+  return null
+}
+
 /** Image représentative d'un média (couverture, miniatures). */
 function coverOf(m: Media | undefined): SanityImageData | null {
   if (!m) return null
@@ -50,19 +56,26 @@ const FILTERS: { value: KindFilter; label: string }[] = [
 ]
 
 /**
- * Grille de réalisations / inspirations + fenêtre de visionnage (comparateur
- * avant / après, photos, vidéos, produits liés).
- * - `paginate` : 8 cartes puis « Voir plus » (page dédiée).
+ * Réalisations / inspirations + fenêtre de visionnage (comparateur avant /
+ * après, photos, vidéos, produits liés).
+ * - `layout="rail"` : défilement horizontal au doigt (accueil), la carte
+ *   suivante dépasse pour inviter à glisser ; dernière carte « Tout voir ».
+ * - `layout="grid"` + `paginate` : grille, 8 cartes puis « Voir plus » (page dédiée).
  * - `filters` : boutons Tout · Réalisations · Inspirations (si les deux existent).
  */
 export function RealisationGrid({
   items,
+  layout = 'grid',
   paginate = false,
   filters = false,
+  moreHref,
 }: {
   items: Realisation[]
+  layout?: 'grid' | 'rail'
   paginate?: boolean
   filters?: boolean
+  /** Rail : lien de la carte finale « Tout voir ». */
+  moreHref?: string
 }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const [kind, setKind] = useState<KindFilter>('tout')
@@ -71,7 +84,7 @@ export function RealisationGrid({
   const shown = kind === 'tout' ? items : items.filter((r) => r.kind === kind)
 
   const cards = shown.map((r) => <RealisationCard key={r._id} realisation={r} onOpen={() => setOpenId(r._id)} />)
-  const gridClass = 'mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'
+  const gridClass = 'mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4'
 
   return (
     <>
@@ -90,7 +103,27 @@ export function RealisationGrid({
           ))}
         </div>
       )}
-      {paginate ? (
+      {layout === 'rail' ? (
+        // Pleine largeur sur mobile (-mx-4) pour que les cartes défilent jusqu'au bord.
+        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 scrollbar-none sm:gap-4">
+          {shown.map((r) => (
+            <div key={r._id} className="w-[62%] shrink-0 snap-start sm:w-[38%] lg:w-[calc((100%-3rem)/4)]">
+              <RealisationCard realisation={r} onOpen={() => setOpenId(r._id)} />
+            </div>
+          ))}
+          {moreHref && (
+            <Link
+              href={moreHref}
+              className="flex aspect-9/16 w-[40%] shrink-0 snap-start flex-col items-center justify-center gap-3 rounded-2xl border border-gold-400 text-center text-brown-900 transition hover:bg-cream-50 sm:w-[24%] lg:w-[calc((100%-3rem)/6)]"
+            >
+              <span className="flex size-12 items-center justify-center rounded-full border border-gold-400">
+                <ChevronRightIcon className="size-5" />
+              </span>
+              <span className="px-3 text-sm font-semibold">Tout voir</span>
+            </Link>
+          )}
+        </div>
+      ) : paginate ? (
         <ExpandableGrid key={kind} initial={8} step={8} className={gridClass} label="Voir plus">
           {cards}
         </ExpandableGrid>
@@ -104,38 +137,93 @@ export function RealisationGrid({
 
 // ---------------------------------------------------------------------------
 
+/** Vrai quand l'élément est visible à au moins `threshold` (aperçus vidéo). */
+function useInView<T extends Element>(threshold = 0.6) {
+  const ref = useRef<T>(null)
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [threshold])
+  return [ref, inView] as const
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/**
+ * Carte verticale (9:16, comme les vidéos) : titre posé sur l'image, produit
+ * utilisé en étiquette. Les vidéos visibles à l'écran se lisent en boucle,
+ * sans son, et s'arrêtent quand on fait défiler (rien sur réseau lent).
+ * Badges seulement s'ils informent : « Avant / après », « Notre chantier ».
+ */
 function RealisationCard({ realisation: r, onOpen }: { realisation: Realisation; onOpen: () => void }) {
   const first = r.media[0]
-  const hasVideo = r.media.some((m) => m._type === 'realisationVideo')
-  const sizes = '(min-width: 1024px) 270px, 50vw'
+  const video = firstVideo(r)
+  const slow = useSlowConnection()
+  const [ref, inView] = useInView<HTMLButtonElement>()
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const canPreview = Boolean(video?.mp4) && !slow
+  const sizes = '(min-width: 1024px) 270px, (min-width: 640px) 38vw, 62vw'
+  const product = r.products[0]?.title ?? (r.patterns[0]?.code ? `Motif ${r.patterns[0].code}` : null)
+  const subtitle = subtitleOf(r)
+
+  // Lecture seulement quand la carte est visible (préserve les forfaits mobiles).
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (inView && !prefersReducedMotion()) v.play().catch(() => {})
+    else v.pause()
+  }, [inView])
+
+  const imgClass = 'absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]'
 
   return (
-    <button type="button" onClick={onOpen} className="group flex w-full flex-col self-start text-left">
-      <div className="rounded-2xl relative aspect-4/5 overflow-hidden border border-gold-200 bg-cream-50">
+    <button ref={ref} type="button" onClick={onOpen} className="group block w-full text-left">
+      <div className="relative aspect-9/16 overflow-hidden rounded-2xl bg-cream-50">
         {first?._type === 'beforeAfter' ? (
           // Aperçu fendu : moitié avant à gauche, moitié après à droite.
           <>
-            <SanityImage image={first.after} alt="" aspect={1.25} sizes={sizes} className="absolute inset-0 size-full object-cover" />
+            <SanityImage image={first.after} alt="" aspect={16 / 9} sizes={sizes} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0" style={{ clipPath: 'inset(0 50% 0 0)' }}>
-              <SanityImage image={first.before} alt="" aspect={1.25} sizes={sizes} className="absolute inset-0 size-full object-cover" />
+              <SanityImage image={first.before} alt="" aspect={16 / 9} sizes={sizes} className="absolute inset-0 size-full object-cover" />
             </div>
             <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white" aria-hidden />
           </>
         ) : (
-          <SanityImage
-            image={coverOf(first)}
-            alt=""
-            aspect={1.25}
-            sizes={sizes}
-            className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]"
-          />
+          <SanityImage image={coverOf(video ?? first)} alt="" aspect={16 / 9} sizes={sizes} className={imgClass} />
         )}
 
-        {/* Repères : avant/après, vidéo, nombre de médias */}
-        <div className="absolute left-2 top-2 flex flex-wrap gap-1">
-          {r.kind === 'inspiration' && (
-            <span className="rounded-md bg-brown-900/85 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-200">
-              Inspiration
+        {/* Aperçu animé : ne se télécharge qu'une fois la carte visible. */}
+        {canPreview && video?.mp4 && first?._type !== 'beforeAfter' && (
+          <video
+            ref={videoRef}
+            muted
+            loop
+            playsInline
+            preload="none"
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            aria-hidden
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${playing ? 'opacity-100' : 'opacity-0'}`}
+          >
+            {video.av1 && <source src={video.av1} type='video/mp4; codecs="av01.0.05M.10"' />}
+            <source src={video.mp4} type="video/mp4" />
+          </video>
+        )}
+
+        {/* Dégradé pour la lisibilité du titre */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-ink-900/85 via-ink-900/30 to-transparent" />
+
+        {/* Badges utiles uniquement */}
+        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1">
+          {r.kind === 'realisation' && (
+            <span className="rounded-md bg-gold-400 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-brown-900">
+              Notre chantier
             </span>
           )}
           {first?._type === 'beforeAfter' && (
@@ -144,21 +232,23 @@ function RealisationCard({ realisation: r, onOpen }: { realisation: Realisation;
             </span>
           )}
         </div>
-        {hasVideo && (
-          <span className="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink-900/55 text-white backdrop-blur-sm">
-            <PlayIcon className="ml-0.5 size-6" />
+        {video && (
+          <span className="absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full bg-ink-900/45 text-white backdrop-blur-sm">
+            <PlayIcon className="ml-0.5 size-4" />
           </span>
         )}
-        {r.media.length > 1 && (
-          <span className="rounded-md absolute bottom-2 right-2 bg-ink-900/70 px-2 py-0.5 text-xs font-medium text-white">
-            {r.media.length} médias
-          </span>
-        )}
+
+        {/* Titre, lieu, produit */}
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+          <p className="font-semibold leading-snug text-white">{r.title}</p>
+          {subtitle && <p className="mt-0.5 truncate text-xs text-white/80">{subtitle}</p>}
+          {product && (
+            <span className="mt-2 inline-block max-w-full truncate rounded-md bg-white/15 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+              {product}
+            </span>
+          )}
+        </div>
       </div>
-      <p className="mt-2 font-semibold leading-snug text-brown-900">{r.title}</p>
-      {subtitleOf(r) && (
-        <p className="truncate text-sm text-brown-700">{subtitleOf(r)}</p>
-      )}
     </button>
   )
 }

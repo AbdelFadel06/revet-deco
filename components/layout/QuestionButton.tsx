@@ -6,11 +6,11 @@ import { WhatsAppIcon } from '@/components/ui/icons'
 
 /**
  * Bulle WhatsApp flottante (icône seule, ronde) : conversation simple, sans panier.
- * (Remontée sur mobile quand la barre du panier était affichée : barre désactivée.)
+ * (Remontée sur mobile quand la bande du panier était affichée : bande retirée.)
  */
 export function QuestionButton({ href }: { href: string }) {
   const pathname = usePathname()
-  // Barre « Voir le panier » désactivée : la bulle reste en bas.
+  // Bande du bas retirée : la bulle reste en bas.
   // const hasCart = useCart((s) => s.items.length > 0)
   // const raised = hasCart && pathname !== '/panier'
   const raised = false

@@ -81,3 +81,13 @@ body {
     width: 100%;
   }
 }
+
+/* Vidéo du hero : masquer le bouton lecture natif (iPhone en mode économie
+   d'énergie, lecture auto refusée) ; l'image d'attente reste visible dessous. */
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-start-playback-button,
+.hero-video::-webkit-media-controls-panel,
+.hero-video::-webkit-media-controls-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}

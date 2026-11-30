@@ -255,7 +255,7 @@ app/
 └─ api/revalidate/route.ts              # Webhook Sanity (vérifie la signature)
 ```
 - Utiliser `generateStaticParams` + `revalidateTag` par type de document.
-- Le panier est accessible partout : icône dans l'en-tête avec compteur. La **barre fixe en bas sur mobile** (« 3 articles · 7 500 F · Voir le panier ») est **désactivée** depuis le 2026-11-30 (commentée dans `app/(site)/layout.tsx` et `QuestionButton.tsx`, à décommenter pour la remettre).
+- Le panier est accessible partout : icône dans l'en-tête avec compteur. **Pas de barre fixe en bas sur mobile** (retirée le 2026-11-30, commentée dans `app/(site)/layout.tsx` et `QuestionButton.tsx`).
 - Un bouton WhatsApp flottant « Une question ? » ouvre une conversation simple, sans panier.
 
 ---
@@ -283,6 +283,7 @@ Décisions du 2026-11-18 (demande de la boutique) :
 - **Hero = carrousel pleine largeur** des réalisations (`siteSettings.heroSlides`, modifiable dans le Studio), grand titre en majuscules, bouton blanc arrondi.
 - **Vidéos du hero** (2026-11-24) : clips courts (5 à 8 s), sans son, sans la page de fin Instagram. Encodage avec `media-source/encode.sh` : AV1 (`libsvtav1`, CRF 33) + H.264 (`libopenh264`, 2,6 Mb/s) + image d'attente ; qualité vérifiée par SSIM ≥ 0,98. Envoi dans Sanity avec `npm run media:boutique`. Les filigranes des créateurs (autorisation obtenue par la boutique) sont **conservés**. Vidéos verticales : plein écran sur mobile, cadre vertical à droite sur ordinateur.
 - **Hero (2026-11-30)** : 4 clips de la **nouvelle boutique** (installations murales), tirés des vidéos iPhone HEVC HDR. `media-source/encode-hero.sh` (ffmpeg complet RPM Fusion requis : décodeur HEVC, libx264, zscale) : HDR → SDR (tonemap mobius), 720×1280, AV1 CRF 31 + H.264 x264 CRF 21 + image d'attente, SSIM ≥ 0,98 mesuré contre une référence **MP4** (vidéos iPhone à fréquence variable : comparer MP4 à MP4). Envoi : `npm run media:hero` (remplace uniquement `heroSlides`).
+- **Hero final (2026-11-30)** : **vidéo unique en boucle**, visite montée du nouveau showroom (`media-source/originaux/revet-deco-final.mp4`, 47 s, SDR). `video_sdr` dans `encode-hero.sh` : 720×1280, H.264 x264 CRF 23 plafonné à 2,5 Mb/s (12,4 Mo, SSIM 0,966 : compromis poids / qualité assumé pour le mobile ; 0,98 demanderait 23,5 Mo). AV1 non retenu (plus lourd que le H.264 sur cette vidéo). Pas de légende ni de points affichés avec une seule vidéo.
 - **Section « Pourquoi nous choisir »** (7 prestations) après les produits ; photo dans `siteSettings.whyUsImage`.
 - **Coups de cœur et incontournables** : toujours un nombre pair (`evenSlice`), 4 affichés puis « Voir plus ».
 - **Catégories** : cartes photo au format paysage, nom posé sur l'image. **Cartes produits** : même taille partout, photo + nom + prix uniquement.
