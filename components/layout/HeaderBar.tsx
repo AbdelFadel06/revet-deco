@@ -153,6 +153,10 @@ function MobileMenu({
     if (!d) return
     if (open) {
       if (!d.open) d.showModal()
+      // showModal() place le focus dans le panneau encore hors écran : le navigateur
+      // ferait défiler la modale pour le montrer (le panneau partait trop loin puis
+      // revenait). overflow: clip l'en empêche ; on remet aussi le défilement à zéro.
+      d.scrollLeft = 0
       let raf2 = 0
       const raf1 = requestAnimationFrame(() => {
         raf2 = requestAnimationFrame(() => (d.dataset.state = 'open'))
@@ -172,7 +176,7 @@ function MobileMenu({
   // Apparition en cascade des éléments à l'ouverture (rien à la fermeture).
   const stagger = (i: number) => ({ '--d': `${140 + i * 45}ms` }) as CSSProperties
   const item =
-    'translate-x-6 opacity-0 transition duration-500 ease-out group-data-[state=open]:translate-x-0 group-data-[state=open]:opacity-100 group-data-[state=open]:[transition-delay:var(--d)] motion-reduce:transition-none'
+    'translate-y-2 opacity-0 transition duration-500 ease-out group-data-[state=open]:translate-y-0 group-data-[state=open]:opacity-100 group-data-[state=open]:[transition-delay:var(--d)] motion-reduce:transition-none'
 
   return (
     <dialog
@@ -186,7 +190,7 @@ function MobileMenu({
         onClose()
       }}
       aria-label="Menu"
-      className="group fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent md:hidden"
+      className="group fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-clip bg-transparent p-0 backdrop:bg-transparent md:hidden"
     >
       {/* Fond assombri, en fondu */}
       <div
@@ -195,7 +199,7 @@ function MobileMenu({
         className="absolute inset-0 bg-ink-900/60 opacity-0 backdrop-blur-sm transition-opacity duration-[420ms] ease-out group-data-[state=open]:opacity-100 motion-reduce:transition-none"
       />
       {/* Panneau qui glisse depuis la droite (côté burger) */}
-      <div className="absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] translate-x-full flex-col bg-brown-900 text-cream-50 shadow-2xl transition-transform duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[state=open]:translate-x-0 motion-reduce:transition-none">
+      <div className="absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] translate-x-full flex-col overflow-clip bg-brown-900 text-cream-50 shadow-2xl transition-transform duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[state=open]:translate-x-0 motion-reduce:transition-none">
         {/* En-tête du panneau */}
         <div className="flex h-16 shrink-0 items-center justify-between px-5">
           <span className="flex items-center gap-2.5 text-gold-400">
