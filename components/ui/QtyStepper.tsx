@@ -14,7 +14,7 @@ interface Props {
 export function QtyStepper({ value, onChange, min = 1, max = 999, label = 'Quantité' }: Props) {
   const set = (n: number) => onChange(Math.min(max, Math.max(min, Math.floor(n) || min)))
   return (
-    <div className="inline-flex items-center border border-gold-200 bg-white" role="group" aria-label={label}>
+    <div className="rounded-xl overflow-hidden inline-flex items-center border border-gold-200 bg-white" role="group" aria-label={label}>
       <button
         type="button"
         onClick={() => set(value - 1)}

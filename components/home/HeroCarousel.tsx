@@ -116,7 +116,7 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
                   />
                 )}
                 {/* Cadre de la vidéo : plein écran sur mobile, vertical à droite sur ordinateur. */}
-                <div className="absolute inset-0 overflow-hidden sm:inset-auto sm:right-[7%] sm:top-1/2 sm:aspect-9/16 sm:h-[76%] sm:-translate-y-1/2 sm:shadow-2xl sm:ring-1 sm:ring-white/20">
+                <div className="sm:rounded-3xl absolute inset-0 overflow-hidden sm:inset-auto sm:right-[7%] sm:top-1/2 sm:aspect-9/16 sm:h-[76%] sm:-translate-y-1/2 sm:shadow-2xl sm:ring-1 sm:ring-white/20">
                   {/* Image d'attente : vraie image optimisée (prioritaire pour la 1re), visible
                       tant que la vidéo ne joue pas — et seule affichée sur réseau lent. */}
                   <SanityImage
@@ -166,7 +166,7 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
         <div className="absolute right-5 top-20 flex flex-col items-end gap-3 sm:bottom-10 sm:left-[max(2rem,calc((100vw-80rem)/2+2rem))] sm:right-auto sm:top-auto sm:flex-row-reverse sm:items-center">
 
           {current?.caption && (
-            <p className="border border-white/40 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+            <p className="rounded-xl border border-white/40 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
               {current.caption}
             </p>
           )}

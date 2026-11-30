@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ChevronRightIcon, CloseIcon, MenuIcon, PhoneIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
+import { BrandMark } from '@/components/ui/BrandMark'
 import { formatBeninPhone } from '@/lib/format'
 import { CartButton } from './CartButton'
 
@@ -54,10 +55,11 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className={`font-serif text-2xl leading-none ${overPhoto ? 'text-white' : 'text-gold-400'}`}
+          className={`flex items-center gap-2.5 ${overPhoto ? 'text-white' : 'text-gold-400'}`}
           aria-label={`${shopName} – accueil`}
         >
-          {shopName}
+          <BrandMark variant="monogramme" className="h-10" />
+          <BrandMark variant="nom" className="h-[1.1rem] sm:h-5" />
         </Link>
 
         <div className="flex items-center gap-1">
@@ -71,7 +73,7 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
                       href={l.href}
                       title={l.title}
                       aria-current={active ? 'page' : undefined}
-                      className={`px-3 py-2 text-sm font-medium transition ${
+                      className={`rounded-xl px-3 py-2 text-sm font-medium transition ${
                         overPhoto
                           ? `text-white ${active ? 'bg-white/20' : 'hover:bg-white/15'}`
                           : active
@@ -90,7 +92,7 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className={`-mr-2 flex size-11 items-center justify-center md:hidden ${
+            className={`rounded-xl -mr-2 flex size-11 items-center justify-center md:hidden ${
               overPhoto ? 'hover:bg-white/15' : 'text-gold-400 hover:bg-white/5'
             }`}
             aria-label="Ouvrir le menu"
@@ -162,11 +164,14 @@ function MobileMenu({
       <div className="flex h-full flex-col">
         {/* En-tête du panneau */}
         <div className="flex h-16 shrink-0 items-center justify-between px-5">
-          <span className="font-serif text-2xl text-gold-400">{shopName}</span>
+          <span className="flex items-center gap-2.5 text-gold-400">
+            <BrandMark variant="monogramme" className="h-10" />
+            <BrandMark variant="nom" className="h-[1.1rem]" label={shopName} />
+          </span>
           <button
             type="button"
             onClick={onClose}
-            className="-mr-2 flex size-11 items-center justify-center text-gold-400 transition hover:bg-white/5"
+            className="rounded-xl -mr-2 flex size-11 items-center justify-center text-gold-400 transition hover:bg-white/5"
             aria-label="Fermer le menu"
           >
             <CloseIcon />

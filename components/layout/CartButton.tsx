@@ -37,7 +37,7 @@ export function CartButton({ tone = 'gold' }: { tone?: 'gold' | 'light' }) {
       aria-label={label}
       title={label}
       aria-current={onCart ? 'page' : undefined}
-      className={`relative flex size-11 items-center justify-center transition ${
+      className={`rounded-xl relative flex size-11 items-center justify-center transition ${
         tone === 'light' ? 'text-white hover:bg-white/15' : 'text-gold-400 hover:bg-white/5'
       } ${onCart ? 'bg-white/10' : ''}`}
     >

@@ -17,7 +17,7 @@ const POINTS: { title: string; text: string }[] = [
  */
 export function WhyUs({ image }: { image: (SanityImageData & { alt?: string | null }) | null }) {
   return (
-    <section className="mt-20 overflow-hidden bg-brown-900 text-cream-50" aria-labelledby="why-title">
+    <section className="rounded-3xl mt-20 overflow-hidden bg-brown-900 text-cream-50" aria-labelledby="why-title">
       <div className="grid lg:grid-cols-[5fr_7fr]">
         <div className="relative aspect-4/3 lg:aspect-auto">
           <SanityImage

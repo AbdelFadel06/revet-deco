@@ -54,10 +54,10 @@ export function BeforeAfter({
         <SanityImage image={before} alt={`${alt} – avant`} aspect={1.25} sizes={sizes} className={imgClass} />
       </div>
 
-      <span className="pointer-events-none absolute bottom-3 left-3 bg-ink-900/70 px-2 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+      <span className="rounded-md pointer-events-none absolute bottom-3 left-3 bg-ink-900/70 px-2 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
         Avant
       </span>
-      <span className="pointer-events-none absolute bottom-3 right-3 bg-white/90 px-2 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-brown-900">
+      <span className="rounded-md pointer-events-none absolute bottom-3 right-3 bg-white/90 px-2 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-brown-900">
         Après
       </span>
 

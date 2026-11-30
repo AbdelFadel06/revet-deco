@@ -26,7 +26,7 @@ export function CategoryCard({
   return (
     <Link
       href={`/${category.slug}`}
-      className={`group relative block overflow-hidden bg-brown-900 ${
+      className={`rounded-2xl group relative block overflow-hidden bg-brown-900 ${
         wideOnMobile ? 'col-span-2 aspect-2/1 sm:col-span-1 sm:aspect-4/3' : 'aspect-4/3'
       }`}
     >
@@ -77,7 +77,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <Link
       href={`/${product.categorySlug}/${product.slug}`}
-      className="group flex h-full flex-col overflow-hidden border border-gold-200 bg-white transition hover:border-gold-400"
+      className="rounded-2xl group flex h-full flex-col overflow-hidden border border-gold-200 bg-white transition hover:border-gold-400"
     >
       <div className="relative aspect-square overflow-hidden">
         <SanityImage
@@ -88,7 +88,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           className="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
         {product.hasPatterns && product.patternCount > 0 && (
-          <span className="absolute bottom-2 left-2 bg-white/90 px-2.5 py-1 text-xs font-medium text-brown-900">
+          <span className="rounded-md absolute bottom-2 left-2 bg-white/90 px-2.5 py-1 text-xs font-medium text-brown-900">
             {product.patternCount} motifs
           </span>
         )}

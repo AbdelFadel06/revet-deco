@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-2 text-brown-700">Ce produit ou cette page n’existe pas (ou plus).</p>
       <Link
         href="/"
-        className="mt-8 inline-flex min-h-11 items-center bg-brown-900 px-5 font-semibold text-gold-200 hover:bg-brown-700"
+        className="rounded-xl mt-8 inline-flex min-h-11 items-center bg-brown-900 px-5 font-semibold text-gold-200 hover:bg-brown-700"
       >
         Retour à l’accueil
       </Link>

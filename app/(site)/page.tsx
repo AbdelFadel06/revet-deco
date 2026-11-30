@@ -26,7 +26,7 @@ function HeroText({ ctaHref }: { ctaHref: string | null }) {
       {ctaHref && (
         <Link
           href={ctaHref}
-          className="mt-6 inline-flex min-h-12 items-center gap-2 bg-white px-6 text-sm font-semibold uppercase tracking-[0.12em] text-brown-900 transition hover:bg-cream-50"
+          className="rounded-xl mt-6 inline-flex min-h-12 items-center gap-2 bg-white px-6 text-sm font-semibold uppercase tracking-[0.12em] text-brown-900 transition hover:bg-cream-50"
         >
           Voir le catalogue <ChevronRightIcon className="size-4" />
         </Link>
@@ -84,7 +84,7 @@ export default async function HomePage() {
             <ExpandableGrid className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" label="Voir plus de motifs">
               {patterns.map((p) => (
                 <Link key={p._id} href={`/${p.categorySlug}/${p.productSlug}/${encodeURIComponent(p.code ?? "")}`} className="group block">
-                  <div className="relative overflow-hidden border border-gold-200">
+                  <div className="rounded-2xl relative overflow-hidden border border-gold-200">
                     <SanityImage
                       image={p.image}
                       alt={`Motif ${p.code} – ${p.name}`}
@@ -139,7 +139,7 @@ export default async function HomePage() {
         <WhyUs image={whyUsImage ?? firstImageSlide} />
 
         {/* Comment commander */}
-        <section className="mt-16 border border-gold-400 bg-white p-6 sm:p-8" aria-labelledby="how-title">
+        <section className="rounded-2xl mt-16 border border-gold-400 bg-white p-6 sm:p-8" aria-labelledby="how-title">
           <h2 id="how-title" className="font-serif text-3xl text-brown-900">
             Comment commander ?
           </h2>

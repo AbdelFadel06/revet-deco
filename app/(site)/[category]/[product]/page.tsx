@@ -78,7 +78,7 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
       </nav>
 
       <div className={`mt-4 grid gap-6 ${showPatterns ? 'md:grid-cols-[1fr_2fr]' : 'md:grid-cols-2'}`}>
-        <div className="overflow-hidden border border-gold-200 bg-white">
+        <div className="rounded-2xl overflow-hidden border border-gold-200 bg-white">
           <SanityImage
             image={data.mainImage}
             alt={data.title ?? ''}
@@ -102,7 +102,7 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
               {price.main} <span className="text-base font-normal text-brown-700">{price.per}</span>
             </p>
             {price.tierHint && (
-              <p className="mt-1 inline-block bg-status-ok/10 px-3 py-1 text-sm font-medium text-status-ok">
+              <p className="rounded-xl mt-1 inline-block bg-status-ok/10 px-3 py-1 text-sm font-medium text-status-ok">
                 {price.tierHint}, tous motifs confondus
               </p>
             )}
@@ -149,7 +149,7 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
       )}
 
       {data.installTips && (
-        <section className="mt-12 border border-gold-400 bg-white p-6">
+        <section className="rounded-2xl mt-12 border border-gold-400 bg-white p-6">
           <h2 className="font-serif text-2xl text-brown-900">Conseils de pose</h2>
           <div className="mt-3 text-ink-900 [&_li]:ml-5 [&_li]:list-disc [&_p]:mt-2">
             <PortableText value={data.installTips} />

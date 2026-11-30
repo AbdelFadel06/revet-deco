@@ -4,14 +4,14 @@ import type { Availability } from '@/lib/types'
 export function AvailabilityBadge({ availability, className = '' }: { availability: Availability | string | null; className?: string }) {
   if (availability === 'sur_commande') {
     return (
-      <span className={`inline-flex items-center bg-status-warn px-2 py-0.5 text-xs font-medium text-white ${className}`}>
+      <span className={`rounded-md inline-flex items-center bg-status-warn px-2 py-0.5 text-xs font-medium text-white ${className}`}>
         Sur commande
       </span>
     )
   }
   if (availability === 'epuise') {
     return (
-      <span className={`inline-flex items-center bg-status-out px-2 py-0.5 text-xs font-medium text-white ${className}`}>
+      <span className={`rounded-md inline-flex items-center bg-status-out px-2 py-0.5 text-xs font-medium text-white ${className}`}>
         Épuisé
       </span>
     )
@@ -28,7 +28,7 @@ export function FeatureChips({ features, max, tone = 'light' }: { features: stri
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label="Caractéristiques">
       {list.map((f) => (
-        <li key={f} className={`border px-2.5 py-0.5 text-xs ${style}`}>
+        <li key={f} className={`rounded-md border px-2.5 py-0.5 text-xs ${style}`}>
           {f}
         </li>
       ))}

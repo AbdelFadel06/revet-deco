@@ -87,7 +87,7 @@ export function PatternBrowser({ product, families, patterns }: Props) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => chooseFamily(f.slug)}
-                    className={`min-h-11 border px-4 text-sm transition ${
+                    className={`rounded-xl min-h-11 border px-4 text-sm transition ${
                       active
                         ? 'border-brown-900 bg-brown-900 text-gold-200'
                         : 'border-gold-200 bg-white text-brown-900 hover:border-gold-400'
@@ -113,7 +113,7 @@ export function PatternBrowser({ product, families, patterns }: Props) {
                   e.preventDefault()
                   open(p.code)
                 }}
-                className="group flex w-full flex-col overflow-hidden border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900"
+                className="rounded-2xl group flex w-full flex-col overflow-hidden border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900"
               >
                 <div className="relative">
                   <SanityImage
@@ -141,7 +141,7 @@ export function PatternBrowser({ product, families, patterns }: Props) {
           <button
             type="button"
             onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            className="min-h-11 border border-brown-900 px-6 text-sm font-medium text-brown-900 hover:bg-brown-900 hover:text-gold-200"
+            className="rounded-xl min-h-11 border border-brown-900 px-6 text-sm font-medium text-brown-900 hover:bg-brown-900 hover:text-gold-200"
           >
             Voir plus de motifs ({filtered.length - visible})
           </button>
@@ -195,7 +195,7 @@ export function PatternSheet({
       onClick={(e) => e.target === dialogRef.current && onClose()}
       aria-labelledby="sheet-title"
       // Mobile : carte posée en bas avec 12 px de marge sur les côtés et en bas.
-      className="mx-auto mb-[max(0.75rem,env(safe-area-inset-bottom))] mt-auto max-h-[88dvh] w-[calc(100%-1.5rem)] max-w-none overflow-y-auto bg-cream-50 p-0 shadow-2xl backdrop:bg-ink-900/60 sm:m-auto sm:w-full sm:max-w-3xl"
+      className="rounded-3xl mx-auto mb-[max(0.75rem,env(safe-area-inset-bottom))] mt-auto max-h-[88dvh] w-[calc(100%-1.5rem)] max-w-none overflow-y-auto bg-cream-50 p-0 shadow-2xl backdrop:bg-ink-900/60 sm:m-auto sm:w-full sm:max-w-3xl"
     >
       <div className="grid sm:grid-cols-2">
         <div className="relative">
@@ -208,7 +208,7 @@ export function PatternSheet({
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 flex size-11 items-center justify-center bg-cream-50/90 text-brown-900"
+            className="rounded-xl absolute right-3 top-3 flex size-11 items-center justify-center bg-cream-50/90 text-brown-900"
             aria-label="Fermer"
           >
             <CloseIcon />

@@ -83,7 +83,7 @@ export function RealisationGrid({
               type="button"
               onClick={() => setKind(f.value)}
               aria-pressed={kind === f.value}
-              className="min-h-11 shrink-0 border border-gold-400 px-4 text-sm font-medium text-brown-900 transition aria-pressed:border-brown-900 aria-pressed:bg-brown-900 aria-pressed:text-gold-200"
+              className="rounded-xl min-h-11 shrink-0 border border-gold-400 px-4 text-sm font-medium text-brown-900 transition aria-pressed:border-brown-900 aria-pressed:bg-brown-900 aria-pressed:text-gold-200"
             >
               {f.label}
             </button>
@@ -111,7 +111,7 @@ function RealisationCard({ realisation: r, onOpen }: { realisation: Realisation;
 
   return (
     <button type="button" onClick={onOpen} className="group flex w-full flex-col self-start text-left">
-      <div className="relative aspect-4/5 overflow-hidden border border-gold-200 bg-cream-50">
+      <div className="rounded-2xl relative aspect-4/5 overflow-hidden border border-gold-200 bg-cream-50">
         {first?._type === 'beforeAfter' ? (
           // Aperçu fendu : moitié avant à gauche, moitié après à droite.
           <>
@@ -134,12 +134,12 @@ function RealisationCard({ realisation: r, onOpen }: { realisation: Realisation;
         {/* Repères : avant/après, vidéo, nombre de médias */}
         <div className="absolute left-2 top-2 flex flex-wrap gap-1">
           {r.kind === 'inspiration' && (
-            <span className="bg-brown-900/85 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-200">
+            <span className="rounded-md bg-brown-900/85 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-200">
               Inspiration
             </span>
           )}
           {first?._type === 'beforeAfter' && (
-            <span className="bg-white/90 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-brown-900">
+            <span className="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-brown-900">
               Avant / après
             </span>
           )}
@@ -150,7 +150,7 @@ function RealisationCard({ realisation: r, onOpen }: { realisation: Realisation;
           </span>
         )}
         {r.media.length > 1 && (
-          <span className="absolute bottom-2 right-2 bg-ink-900/70 px-2 py-0.5 text-xs font-medium text-white">
+          <span className="rounded-md absolute bottom-2 right-2 bg-ink-900/70 px-2 py-0.5 text-xs font-medium text-white">
             {r.media.length} médias
           </span>
         )}
@@ -204,7 +204,7 @@ function RealisationViewer({ realisation: r, onClose }: { realisation: Realisati
       onClose={onClose}
       onClick={(e) => e.target === dialogRef.current && onClose()}
       aria-labelledby="realisation-title"
-      className="mx-auto mb-[max(0.75rem,env(safe-area-inset-bottom))] mt-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-none overflow-y-auto bg-white p-0 shadow-2xl backdrop:bg-ink-900/70 sm:m-auto sm:w-full sm:max-w-4xl"
+      className="rounded-3xl mx-auto mb-[max(0.75rem,env(safe-area-inset-bottom))] mt-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-none overflow-y-auto bg-white p-0 shadow-2xl backdrop:bg-ink-900/70 sm:m-auto sm:w-full sm:max-w-4xl"
     >
       <div className="grid sm:grid-cols-[28rem_1fr]">
         {/* Médias */}
@@ -257,7 +257,7 @@ function RealisationViewer({ realisation: r, onClose }: { realisation: Realisati
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center bg-white/90 text-brown-900 sm:hidden"
+            className="rounded-xl absolute right-3 top-3 z-10 flex size-11 items-center justify-center bg-white/90 text-brown-900 sm:hidden"
             aria-label="Fermer"
           >
             <CloseIcon />
@@ -270,7 +270,7 @@ function RealisationViewer({ realisation: r, onClose }: { realisation: Realisati
                 onClick={() => goTo(index - 1)}
                 disabled={index === 0}
                 aria-label="Média précédent"
-                className="absolute left-2 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/85 text-brown-900 disabled:opacity-0 sm:flex"
+                className="rounded-xl absolute left-2 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/85 text-brown-900 disabled:opacity-0 sm:flex"
               >
                 <ChevronRightIcon className="size-5 rotate-180" />
               </button>
@@ -279,11 +279,11 @@ function RealisationViewer({ realisation: r, onClose }: { realisation: Realisati
                 onClick={() => goTo(index + 1)}
                 disabled={index === n - 1}
                 aria-label="Média suivant"
-                className="absolute right-2 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/85 text-brown-900 disabled:opacity-0 sm:flex"
+                className="rounded-xl absolute right-2 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/85 text-brown-900 disabled:opacity-0 sm:flex"
               >
                 <ChevronRightIcon className="size-5" />
               </button>
-              <span className="pointer-events-none absolute left-3 top-3 bg-ink-900/70 px-2 py-0.5 text-xs font-medium text-white">
+              <span className="rounded-md pointer-events-none absolute left-3 top-3 bg-ink-900/70 px-2 py-0.5 text-xs font-medium text-white">
                 {index + 1} / {n}
               </span>
             </>
@@ -295,7 +295,7 @@ function RealisationViewer({ realisation: r, onClose }: { realisation: Realisati
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 hidden size-11 items-center justify-center text-brown-900 sm:flex"
+            className="rounded-xl absolute right-3 top-3 hidden size-11 items-center justify-center text-brown-900 sm:flex"
             aria-label="Fermer"
           >
             <CloseIcon />
@@ -319,7 +319,7 @@ function RealisationViewer({ realisation: r, onClose }: { realisation: Realisati
                   onClick={() => goTo(i)}
                   aria-label={`Média ${i + 1}`}
                   aria-current={i === index}
-                  className={`relative size-14 shrink-0 overflow-hidden border-2 ${i === index ? 'border-brown-900' : 'border-transparent opacity-70'}`}
+                  className={`rounded-xl relative size-14 shrink-0 overflow-hidden border-2 ${i === index ? 'border-brown-900' : 'border-transparent opacity-70'}`}
                 >
                   <SanityImage image={coverOf(m)} alt="" aspect={1} sizes="56px" className="size-full object-cover" />
                   {m._type === 'realisationVideo' && (
@@ -373,8 +373,8 @@ function LinkedItem({
 }) {
   return (
     <li>
-      <Link href={href} className="flex min-h-14 items-center gap-3 border border-gold-200 p-1.5 pr-3 transition hover:border-gold-400">
-        <SanityImage image={image} alt="" aspect={1} sizes="48px" className="size-12 shrink-0 object-cover" />
+      <Link href={href} className="rounded-2xl flex min-h-14 items-center gap-3 border border-gold-200 p-1.5 pr-3 transition hover:border-gold-400">
+        <SanityImage image={image} alt="" aspect={1} sizes="48px" className="rounded-xl size-12 shrink-0 object-cover" />
         <span className="min-w-0 flex-1">
           <span className={isCode ? 'pattern-code block text-brown-900' : 'block font-semibold text-brown-900'}>{title}</span>
           {subtitle && <span className="block truncate text-sm text-brown-700">{subtitle}</span>}

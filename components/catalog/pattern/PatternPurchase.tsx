@@ -121,7 +121,7 @@ export function PatternPurchase({
       </div>
 
       {out ? (
-        <p className="bg-status-out/15 p-3 text-sm text-ink-900">
+        <p className="rounded-xl bg-status-out/15 p-3 text-sm text-ink-900">
           Ce motif est épuisé pour le moment. Demandez-nous sur WhatsApp quand il revient.
         </p>
       ) : (
@@ -131,7 +131,7 @@ export function PatternPurchase({
             type="button"
             onClick={handleAdd}
             disabled={added}
-            className="flex min-h-11 flex-1 items-center justify-center gap-2 bg-brown-900 px-5 font-semibold text-gold-200 transition hover:bg-brown-700 disabled:bg-status-ok disabled:text-white"
+            className="rounded-xl flex min-h-11 flex-1 items-center justify-center gap-2 bg-brown-900 px-5 font-semibold text-gold-200 transition hover:bg-brown-700 disabled:bg-status-ok disabled:text-white"
           >
             {added ? (
               <>

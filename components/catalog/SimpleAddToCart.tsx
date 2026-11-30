@@ -26,7 +26,7 @@ export function SimpleAddToCart({ product }: Props) {
 
   if (product.availability === 'epuise') {
     return (
-      <p className="bg-status-out/15 p-3 text-sm text-ink-900">
+      <p className="rounded-xl bg-status-out/15 p-3 text-sm text-ink-900">
         Épuisé pour le moment. Demandez-nous sur WhatsApp quand il revient.
       </p>
     )
@@ -44,7 +44,7 @@ export function SimpleAddToCart({ product }: Props) {
             setAdded(true)
             setTimeout(() => setAdded(false), 1500)
           }}
-          className="flex min-h-11 flex-1 items-center justify-center gap-2 bg-brown-900 px-5 font-semibold text-gold-200 transition hover:bg-brown-700 sm:flex-none"
+          className="rounded-xl flex min-h-11 flex-1 items-center justify-center gap-2 bg-brown-900 px-5 font-semibold text-gold-200 transition hover:bg-brown-700 sm:flex-none"
         >
           {added ? (
             <>

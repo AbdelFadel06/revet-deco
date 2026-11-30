@@ -47,7 +47,7 @@ export function Toaster() {
       {toast && (
         <div
           key={toast.id}
-          className="pointer-events-auto flex w-full max-w-sm items-center gap-3 bg-brown-900 py-3 pl-4 pr-2 text-cream-50 shadow-2xl ring-1 ring-gold-400/40 transition duration-300 starting:-translate-y-3 starting:opacity-0 motion-reduce:transition-none"
+          className="rounded-2xl pointer-events-auto flex w-full max-w-sm items-center gap-3 bg-brown-900 py-3 pl-4 pr-2 text-cream-50 shadow-2xl ring-1 ring-gold-400/40 transition duration-300 starting:-translate-y-3 starting:opacity-0 motion-reduce:transition-none"
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-brown-900">
             <CheckIcon className="size-5" />
@@ -60,7 +60,7 @@ export function Toaster() {
             <Link
               href="/panier"
               onClick={hide}
-              className="shrink-0 px-3 py-2 text-sm font-semibold text-gold-400 transition hover:bg-white/5"
+              className="rounded-xl shrink-0 px-3 py-2 text-sm font-semibold text-gold-400 transition hover:bg-white/5"
             >
               Voir le panier
             </Link>

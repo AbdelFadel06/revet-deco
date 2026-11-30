@@ -32,7 +32,7 @@ export function ExpandableGrid({
           <button
             type="button"
             onClick={() => setVisible((v) => v + step)}
-            className="inline-flex min-h-11 items-center border border-brown-900 px-6 text-sm font-semibold text-brown-900 transition hover:bg-brown-900 hover:text-gold-200"
+            className="rounded-xl inline-flex min-h-11 items-center border border-brown-900 px-6 text-sm font-semibold text-brown-900 transition hover:bg-brown-900 hover:text-gold-200"
           >
             {label}
           </button>

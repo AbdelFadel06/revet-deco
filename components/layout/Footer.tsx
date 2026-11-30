@@ -1,4 +1,5 @@
 import { MapPinIcon, PhoneIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
+import { BrandMark } from '@/components/ui/BrandMark'
 import { formatBeninPhone } from '@/lib/format'
 import { mapHref } from '@/lib/routes'
 import { buildWhatsAppUrl, WHATSAPP_NUMBER_REGEX } from '@/lib/whatsapp'
@@ -30,8 +31,12 @@ export function Footer({ settings }: { settings: SETTINGS_QUERY_RESULT }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         {/* Identité */}
         <div>
-          <p className="font-serif text-3xl text-gold-400">{shopName}</p>
-          {settings?.tagline && <p className="mt-2 text-sm">{settings.tagline}</p>}
+          {/* Logo officiel (monogramme + nom + slogan) */}
+          <BrandMark
+            variant="logo"
+            className="h-20 text-gold-400"
+            label={`${shopName} – ${settings?.tagline ?? 'La rénovation à petit budget'}`}
+          />
         </div>
 
         {/* Contact */}
@@ -75,7 +80,7 @@ export function Footer({ settings }: { settings: SETTINGS_QUERY_RESULT }) {
                 href={mapUrl}
                 target="_blank"
                 rel="noopener"
-                className="mt-4 inline-flex min-h-11 items-center gap-2 border border-gold-400 px-5 font-medium text-gold-200 transition hover:bg-gold-400 hover:text-brown-900"
+                className="rounded-xl mt-4 inline-flex min-h-11 items-center gap-2 border border-gold-400 px-5 font-medium text-gold-200 transition hover:bg-gold-400 hover:text-brown-900"
               >
                 <MapPinIcon className="size-5" />
                 Voir sur la carte

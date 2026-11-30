@@ -84,6 +84,7 @@ async function PatternContent({ params }: { params: PageProps<'/[category]/[prod
           dimmed={data.availability === 'epuise'}
           sizes="(min-width: 768px) 50vw, 100vw"
           priority
+          rounded
         />
         <div className="md:pt-2">
           <PatternPurchase
@@ -127,7 +128,7 @@ async function PatternContent({ params }: { params: PageProps<'/[category]/[prod
                 <li key={p._id}>
                   <Link
                     href={patternHref(category, product, p.code)}
-                    className="group flex h-full flex-col border border-gold-200 bg-white transition hover:border-gold-400"
+                    className="rounded-2xl overflow-hidden group flex h-full flex-col border border-gold-200 bg-white transition hover:border-gold-400"
                   >
                     <div className="relative overflow-hidden">
                       <SanityImage

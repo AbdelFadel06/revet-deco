@@ -21,6 +21,7 @@ export function PatternGallery({
   dimmed = false,
   sizes,
   priority = false,
+  rounded = false,
 }: {
   photos: GalleryPhoto[]
   alt: string
@@ -28,6 +29,8 @@ export function PatternGallery({
   dimmed?: boolean
   sizes: string
   priority?: boolean
+  /** Coins arrondis (page motif) ; pas dans la fenêtre, déjà arrondie. */
+  rounded?: boolean
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
@@ -47,7 +50,7 @@ export function PatternGallery({
         <div
           ref={trackRef}
           onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none"
+          className={`flex snap-x snap-mandatory overflow-x-auto scrollbar-none ${rounded ? 'rounded-2xl' : ''}`}
           aria-roledescription={n > 1 ? 'carrousel' : undefined}
           aria-label={n > 1 ? `Photos du motif (${n})` : undefined}
         >
@@ -80,7 +83,7 @@ export function PatternGallery({
           ))}
         </div>
         {n > 1 && (
-          <span className="pointer-events-none absolute bottom-3 right-3 bg-ink-900/60 px-2 py-0.5 text-xs font-medium text-white">
+          <span className="rounded-md pointer-events-none absolute bottom-3 right-3 bg-ink-900/60 px-2 py-0.5 text-xs font-medium text-white">
             {index + 1} / {n}
           </span>
         )}
@@ -95,7 +98,7 @@ export function PatternGallery({
                 onClick={() => goTo(i)}
                 aria-label={`Voir la photo ${i + 1}`}
                 aria-current={i === index}
-                className={`block size-14 overflow-hidden border-2 transition ${i === index ? 'border-brown-900' : 'border-transparent opacity-70 hover:opacity-100'}`}
+                className={`rounded-xl block size-14 overflow-hidden border-2 transition ${i === index ? 'border-brown-900' : 'border-transparent opacity-70 hover:opacity-100'}`}
               >
                 <SanityImage image={p} alt="" aspect={1} sizes="56px" className="size-full object-cover" />
               </button>

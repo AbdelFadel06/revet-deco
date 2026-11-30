@@ -264,10 +264,10 @@ app/
 
 Inspirée du logo et de la boutique réelle (rouleaux de marbre blanc veiné d'or, lambris effet bois à lattes, tons chauds terracotta, orange, gris et noir).
 
-### Couleurs (approximatives, à affiner avec le fichier du logo)
+### Couleurs (charte de la designer, reçue le 2026-11-30 : brun #42210B, caramel #C69C6D, blanc, noir)
 | Token | Hex | Usage |
 |---|---|---|
-| `brown-900` (espresso) | `#40200C` | Fond principal du logo, en-tête, pied de page, sections fortes |
+| `brown-900` (espresso) | `#42210B` | Fond principal du logo, en-tête, pied de page, sections fortes |
 | `brown-700` | `#5A3219` | Survols, cartes sur fond sombre |
 | `gold-400` (caramel doré) | `#C69C6D` | Logo, titres sur fond sombre, accents, boutons secondaires |
 | `gold-200` | `#E6CFAE` | Bordures fines, séparateurs |
@@ -296,8 +296,9 @@ Principe : **les produits sont colorés, donc l'interface reste sobre.** Les gri
 ### Éléments graphiques
 - Le **cadre ovale / arche** du logo peut servir de motif récurrent : masque arrondi en haut sur les images de catégories, badge.
 - Filets fins dorés (1px `gold-400`) plutôt que des ombres lourdes.
-- Coins légèrement arrondis (`rounded-lg`), pas d'effets brillants.
-- Logo dans `public/brand/` (version claire sur fond sombre, version sombre sur fond clair, monogramme R&D seul pour le favicon).
+- **Arrondis** (décision du 2026-11-30, référence envoyée par la designer, remplace les angles droits) : badges `rounded-md` · boutons, filtres, champs `rounded-xl` · cartes, images, encadrés `rounded-2xl` · fenêtres et grandes sections `rounded-3xl`. Restent ronds : bulle WhatsApp, pastilles, cercles numérotés. Pas d'effets brillants.
+- **Logo officiel** (fichiers de la designer, vectorisés avec potrace) dans `public/brand/` : `logo.svg` (monogramme + nom + slogan, pied de page), `monogramme.svg` (en-tête, loader, icônes), `nom.svg`. Composant `components/ui/BrandMark.tsx` : masque CSS, prend la couleur du texte (blanc sur le hero, or sur brun). Icônes : `app/icon.png`, `app/apple-icon.png`.
+- Polices du logo : non fournies par la designer (à lui demander) ; le site garde Gloock + Outfit.
 
 ### Ton éditorial
 Français simple, chaleureux, orienté « petit budget, grand effet ». Exemples : « Transformez votre salon pour moins de 20 000 F », « Sans colle, sans travaux ».

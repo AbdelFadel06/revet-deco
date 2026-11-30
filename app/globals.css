@@ -5,7 +5,7 @@
  * Utilisables en classes Tailwind : bg-brown-900, text-gold-400, border-gold-200…
  */
 @theme {
-  --color-brown-900: #40200c;
+  --color-brown-900: #42210b; /* charte de la designer */
   --color-brown-700: #5a3219;
   --color-gold-400: #c69c6d;
   --color-gold-200: #e6cfae;

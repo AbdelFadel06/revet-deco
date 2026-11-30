@@ -152,7 +152,7 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
           <button
             type="button"
             onClick={() => setPaging({ key: filterKey, visible: visible + PAGE_SIZE })}
-            className="inline-flex min-h-11 items-center border border-brown-900 px-6 text-sm font-semibold text-brown-900 transition hover:bg-brown-900 hover:text-gold-200"
+            className="rounded-xl inline-flex min-h-11 items-center border border-brown-900 px-6 text-sm font-semibold text-brown-900 transition hover:bg-brown-900 hover:text-gold-200"
           >
             Voir plus ({items.length - visible})
           </button>
@@ -199,7 +199,7 @@ function Chip({
         type="button"
         onClick={onClick}
         aria-pressed={active}
-        className={`flex items-center gap-1.5 border px-4 text-sm transition ${small ? 'min-h-10' : 'min-h-11'} ${
+        className={`rounded-xl flex items-center gap-1.5 border px-4 text-sm transition ${small ? 'min-h-10' : 'min-h-11'} ${
           active ? 'border-brown-900 bg-brown-900 text-gold-200' : 'border-gold-200 bg-white text-brown-900 hover:border-gold-400'
         }`}
       >
@@ -229,7 +229,7 @@ function ProductSummary({ product }: { product: CategoryProduct }) {
 }
 
 const tileClass =
-  'group flex h-full w-full flex-col border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900'
+  'group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900'
 
 function PatternTile({
   item,

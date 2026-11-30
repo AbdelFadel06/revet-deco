@@ -66,12 +66,12 @@ export function CartView({ shopName, whatsappNumber }: Props) {
 
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center border border-gold-200 bg-cream-50 px-6 py-16 text-center">
+      <div className="rounded-2xl flex flex-col items-center border border-gold-200 bg-cream-50 px-6 py-16 text-center">
         <p className="font-serif text-3xl text-brown-900">Votre panier est vide</p>
         <p className="mt-2 max-w-sm text-brown-700">Parcourez nos motifs et ajoutez ceux qui vous plaisent.</p>
         <Link
           href="/"
-          className="mt-8 inline-flex min-h-12 items-center bg-brown-900 px-6 font-semibold text-gold-200 transition hover:bg-brown-700"
+          className="rounded-xl mt-8 inline-flex min-h-12 items-center bg-brown-900 px-6 font-semibold text-gold-200 transition hover:bg-brown-700"
         >
           Voir le catalogue
         </Link>
@@ -161,7 +161,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
 
         {/* Récapitulatif (colonne de droite sur ordinateur, à la suite sur mobile) */}
         <aside className="flex h-fit flex-col gap-4 lg:sticky lg:top-24">
-          <section className="bg-brown-900 p-5 text-cream-50" aria-labelledby="summary-title">
+          <section className="rounded-2xl bg-brown-900 p-5 text-cream-50" aria-labelledby="summary-title">
             <h2 id="summary-title" className="sr-only">
               Récapitulatif
             </h2>
@@ -188,7 +188,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
               'Commander sur WhatsApp',
             )}
             {!waUrl && (
-              <p className="mt-5 bg-white/10 p-3 text-sm">
+              <p className="rounded-xl mt-5 bg-white/10 p-3 text-sm">
                 {numberOk
                   ? 'Ajoutez au moins un article disponible pour commander.'
                   : 'La commande WhatsApp sera disponible dès que la boutique aura renseigné son numéro.'}
@@ -198,7 +198,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
             {message && (
               <details className="mt-4 text-sm">
                 <summary className="cursor-pointer text-cream-50/70 hover:text-gold-400">Voir le message envoyé</summary>
-                <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap bg-white/5 p-3 font-sans text-xs text-cream-50/90">
+                <pre className="rounded-xl mt-2 max-h-72 overflow-auto whitespace-pre-wrap bg-white/5 p-3 font-sans text-xs text-cream-50/90">
                   {message}
                 </pre>
               </details>
@@ -207,7 +207,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
 
           {/* Après l'envoi : on ne vide jamais automatiquement, on propose. */}
           {sent && (
-            <section className="border border-gold-200 bg-cream-50 p-5 text-sm" role="status">
+            <section className="rounded-2xl border border-gold-200 bg-cream-50 p-5 text-sm" role="status">
               <p className="flex items-center gap-2 font-semibold text-ink-900">
                 <CheckIcon className="size-5 text-status-ok" /> Message prêt dans WhatsApp
               </p>
@@ -221,11 +221,11 @@ export function CartView({ shopName, whatsappNumber }: Props) {
                       setSent(false)
                       setConfirmClear(false)
                     }}
-                    className="min-h-11 flex-1 bg-brown-900 px-4 font-semibold text-gold-200"
+                    className="rounded-xl min-h-11 flex-1 bg-brown-900 px-4 font-semibold text-gold-200"
                   >
                     Oui, vider
                   </button>
-                  <button type="button" onClick={() => setConfirmClear(false)} className="min-h-11 flex-1 border border-brown-900 px-4">
+                  <button type="button" onClick={() => setConfirmClear(false)} className="rounded-xl min-h-11 flex-1 border border-brown-900 px-4">
                     Annuler
                   </button>
                 </div>
@@ -233,7 +233,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="mt-3 min-h-11 w-full border border-brown-900 px-4 font-medium text-brown-900"
+                  className="rounded-xl mt-3 min-h-11 w-full border border-brown-900 px-4 font-medium text-brown-900"
                 >
                   Vider le panier
                 </button>
@@ -334,7 +334,7 @@ function Line({
   onRemove: () => void
 }) {
   const label = line.patternCode ? `${line.patternCode} – ${line.patternName ?? ''}` : (title ?? '')
-  const thumb = <SanityImage image={image} alt="" aspect={1} sizes="72px" className="size-18 shrink-0 object-cover" />
+  const thumb = <SanityImage image={image} alt="" aspect={1} sizes="72px" className="rounded-xl size-18 shrink-0 object-cover" />
 
   return (
     <li className="flex gap-4 border-b border-gold-400/70 py-4">

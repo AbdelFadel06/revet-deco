@@ -20,7 +20,7 @@ export function MobileCartBar() {
           </span>
           {totals && <span className="text-cream-50/80"> · {formatPrice(totals.total)}</span>}
         </span>
-        <span className="bg-gold-400 px-4 py-2 text-sm font-semibold text-brown-900">Voir le panier</span>
+        <span className="rounded-xl bg-gold-400 px-4 py-2 text-sm font-semibold text-brown-900">Voir le panier</span>
       </Link>
     </div>
   )
