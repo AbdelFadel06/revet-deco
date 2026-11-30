@@ -1,17 +1,19 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useCart } from '@/components/cart/cartStore'
+// import { useCart } from '@/components/cart/cartStore'
 import { WhatsAppIcon } from '@/components/ui/icons'
 
 /**
  * Bulle WhatsApp flottante (icône seule, ronde) : conversation simple, sans panier.
- * Remontée sur mobile quand la barre du panier est affichée.
+ * (Remontée sur mobile quand la barre du panier était affichée : barre désactivée.)
  */
 export function QuestionButton({ href }: { href: string }) {
   const pathname = usePathname()
-  const hasCart = useCart((s) => s.items.length > 0)
-  const raised = hasCart && pathname !== '/panier'
+  // Barre « Voir le panier » désactivée : la bulle reste en bas.
+  // const hasCart = useCart((s) => s.items.length > 0)
+  // const raised = hasCart && pathname !== '/panier'
+  const raised = false
   // Sur la page panier, le bouton « Commander sur WhatsApp » suffit.
   if (pathname === '/panier') return null
 

@@ -255,7 +255,7 @@ app/
 └─ api/revalidate/route.ts              # Webhook Sanity (vérifie la signature)
 ```
 - Utiliser `generateStaticParams` + `revalidateTag` par type de document.
-- Le panier est accessible partout : icône dans l'en-tête avec compteur, et **barre fixe en bas sur mobile** (« 3 articles · 7 500 F · Voir le panier »).
+- Le panier est accessible partout : icône dans l'en-tête avec compteur. La **barre fixe en bas sur mobile** (« 3 articles · 7 500 F · Voir le panier ») est **désactivée** depuis le 2026-11-30 (commentée dans `app/(site)/layout.tsx` et `QuestionButton.tsx`, à décommenter pour la remettre).
 - Un bouton WhatsApp flottant « Une question ? » ouvre une conversation simple, sans panier.
 
 ---
