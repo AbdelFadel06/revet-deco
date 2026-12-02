@@ -74,30 +74,24 @@ export function PatternGallery({
             </figure>
           ))}
         </div>
+        {/* Traits de défilement (comme sur les cartes) : plus de miniatures ni de compteur. */}
         {n > 1 && (
-          <span className="rounded-md pointer-events-none absolute bottom-3 right-3 bg-ink-900/60 px-2 py-0.5 text-xs font-medium text-white">
-            {index + 1} / {n}
-          </span>
-        )}
-      </div>
-
-      {n > 1 && (
-        <ul className="mt-2 flex gap-2 overflow-x-auto px-0.5 pb-0.5 scrollbar-none" aria-label="Miniatures">
-          {photos.map((p, i) => (
-            <li key={p._key} className="shrink-0">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full bg-ink-900/35 px-1 py-0.5 backdrop-blur-sm">
+            {photos.map((p, i) => (
               <button
+                key={p._key}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={`Voir la photo ${i + 1}`}
+                aria-label={`Voir la photo ${i + 1} sur ${n}`}
                 aria-current={i === index}
-                className={`rounded-xl block size-14 overflow-hidden border-2 transition ${i === index ? 'border-brown-900' : 'border-transparent opacity-70 hover:opacity-100'}`}
+                className="flex h-5 items-center px-1"
               >
-                <SanityImage image={p} alt="" aspect={1} sizes="56px" className="size-full object-cover" />
+                <span className={`block h-1 rounded-full transition-all duration-300 ${i === index ? 'w-5 bg-white' : 'w-2 bg-white/60'}`} />
               </button>
-            </li>
-          ))}
-        </ul>
-      )}
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
