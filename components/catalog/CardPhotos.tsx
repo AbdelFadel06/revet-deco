@@ -19,22 +19,25 @@ export function CardPhotos({
   alt,
   sizes,
   dimmed = false,
+  ratio = 1,
 }: {
   photos: SanityImageData[]
   alt: string
   sizes: string
   /** Motif épuisé : photos grisées */
   dimmed?: boolean
+  /** Hauteur / largeur de l'image : 1 (carré) ou 1.25 (vertical 4:5). */
+  ratio?: number
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   // Pour l'instant 2 images par carte : 1 rendu (pièce décorée) puis le motif seul.
   const list = photos.filter((p) => p?.asset).slice(0, MAX_PHOTOS)
   const n = list.length
-  const imgClass = `aspect-square w-full object-cover ${dimmed ? 'opacity-50 grayscale' : ''}`
+  const imgClass = `w-full object-cover ${ratio === 1 ? 'aspect-square' : 'aspect-4/5'} ${dimmed ? 'opacity-50 grayscale' : ''}`
 
   if (n <= 1) {
-    return <SanityImage image={list[0] ?? null} alt={alt} aspect={1} sizes={sizes} className={imgClass} />
+    return <SanityImage image={list[0] ?? null} alt={alt} aspect={ratio} sizes={sizes} className={imgClass} />
   }
 
   const goTo = (i: number) => {
@@ -60,7 +63,7 @@ export function CardPhotos({
             <SanityImage
               image={p}
               alt={i === 0 ? alt : `${alt} (photo ${i + 1})`}
-              aspect={1}
+              aspect={ratio}
               sizes={sizes}
               className={imgClass}
               // La 2e photo est prête pour le survol ; les suivantes attendent.

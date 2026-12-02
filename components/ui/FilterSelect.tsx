@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 export interface FilterOption {
   value: string
@@ -9,8 +9,11 @@ export interface FilterOption {
 }
 
 /**
- * Filtre en liste déroulante (select natif : le sélecteur du téléphone s'ouvre sur
- * mobile, accessible au clavier). Libellé discret au-dessus, sans bordure lourde.
+ * Filtre en menu déroulant sur mesure (décision du 2026-12-02) : bouton
+ * « FILTRER · Produit » + choix en cours ; le menu qui s'ouvre « respire »
+ * (grandes lignes, compteur à droite, coche sur le choix actif).
+ * Fermeture : clic à l'extérieur, Échap, ou choix d'une option. Navigation au clavier
+ * (flèches, Entrée) sur les options.
  */
 export function FilterSelect({
   label,
@@ -26,35 +29,108 @@ export function FilterSelect({
   className?: string
 }) {
   const id = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const [open, setOpen] = useState(false)
+  const current = options.find((o) => o.value === value) ?? options[0]
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    // Focus sur l'option active à l'ouverture.
+    listRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus()
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const choose = (v: string) => {
+    onChange(v)
+    setOpen(false)
+  }
+
+  const onListKey = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const items = [...(listRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+    const i = items.indexOf(document.activeElement as HTMLButtonElement)
+    items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus()
+  }
+
   return (
-    <div className={`flex min-w-0 flex-col gap-1 ${className}`}>
-      <label htmlFor={id} className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-brown-700">
-        {label}
-      </label>
-      <div className="relative">
-        <select
-          id={id}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="min-h-11 w-full cursor-pointer appearance-none truncate rounded-xl bg-cream-50 py-2 pl-4 pr-10 text-sm font-medium text-brown-900 outline-none ring-1 ring-transparent transition hover:ring-gold-200 focus-visible:ring-2 focus-visible:ring-brown-900"
-        >
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.count != null ? `${o.label} (${o.count})` : o.label}
-            </option>
-          ))}
-        </select>
+    <div ref={rootRef} className={`relative ${className}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-liste`}
+        className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl bg-cream-50 px-4 py-2 text-left transition hover:bg-gold-200/40"
+      >
+        <span className="min-w-0">
+          <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brown-700">
+            Filtrer · {label}
+          </span>
+          <span className="block truncate text-sm font-medium text-brown-900">{current?.label}</span>
+        </span>
         <svg
           aria-hidden
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-brown-700"
+          className={`size-4 shrink-0 text-brown-700 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
         >
           <path d="m6 9 6 6 6-6" />
         </svg>
-      </div>
+      </button>
+
+      {open && (
+        <ul
+          ref={listRef}
+          id={`${id}-liste`}
+          role="listbox"
+          aria-label={label}
+          onKeyDown={onListKey}
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 max-h-[60vh] overflow-y-auto rounded-2xl bg-white p-2 shadow-[0_12px_40px_-12px_rgba(31,20,12,0.35)] ring-1 ring-gold-200 sm:min-w-72"
+        >
+          {options.map((o) => {
+            const active = o.value === current?.value
+            return (
+              <li key={o.value}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => choose(o.value)}
+                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left text-[0.95rem] outline-none transition focus-visible:bg-cream-50 ${
+                    active ? 'bg-cream-50 font-semibold text-brown-900' : 'text-ink-900 hover:bg-cream-50'
+                  }`}
+                >
+                  <span className="flex-1 truncate">{o.label}</span>
+                  {o.count != null && <span className="text-sm text-brown-700">{o.count}</span>}
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 24 24"
+                    className={`size-4 shrink-0 text-gold-400 ${active ? '' : 'invisible'}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
+                  </svg>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </div>
   )
 }

@@ -2,11 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { ChevronRightIcon, CloseIcon, MenuIcon, PhoneIcon, SearchIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
 import { BrandMark } from '@/components/ui/BrandMark'
 import { formatBeninPhone } from '@/lib/format'
 import { CartButton } from './CartButton'
+import { SearchPanel } from './SearchPanel'
 
 export interface NavLink {
   href: string
@@ -41,7 +42,10 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
   const pathname = usePathname()
   const scrolled = useScrolled()
   const [menuOpen, setMenuOpen] = useState(false)
-  const overPhoto = pathname === '/' && !scrolled && !menuOpen
+  const [searchOpen, setSearchOpen] = useState(false)
+  const closeSearch = useCallback(() => setSearchOpen(false), [])
+  // Recherche ouverte : l'en-tête prend son fond plein (lisible au-dessus du bloc).
+  const overPhoto = pathname === '/' && !scrolled && !menuOpen && !searchOpen
 
   return (
     // Barre pleine largeur, collée en haut (la version « flottante » a été essayée puis abandonnée).
@@ -88,15 +92,17 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
               })}
             </ul>
           </nav>
-          <Link
-            href="/recherche"
+          <button
+            type="button"
+            onClick={() => setSearchOpen((o) => !o)}
             aria-label="Rechercher un motif ou un produit"
+            aria-expanded={searchOpen}
             className={`flex size-11 items-center justify-center rounded-xl transition ${
               overPhoto ? 'text-white hover:bg-white/15' : 'text-gold-400 hover:bg-white/5'
             }`}
           >
             <SearchIcon className="size-6" />
-          </Link>
+          </button>
           <CartButton tone={overPhoto ? 'light' : 'gold'} />
           <button
             type="button"
@@ -113,6 +119,7 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
         </div>
       </div>
 
+      <SearchPanel open={searchOpen} onClose={closeSearch} />
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={links} shopName={shopName} contact={contact} />
     </header>
   )

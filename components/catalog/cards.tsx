@@ -1,5 +1,6 @@
+import { CatalogCard } from '@/components/catalog/CatalogCard'
 import Link from 'next/link'
-import { getPriceLabel } from '@/lib/display'
+import { PER_UNIT_SHORT, getPriceLabel } from '@/lib/display'
 import type { PriceTier, Unit } from '@/lib/types'
 import { SanityImage, type SanityImageData } from '@/components/ui/SanityImage'
 
@@ -75,31 +76,14 @@ export function toPricing(p: Pick<ProductCardData, 'unit' | 'priceTiers' | 'pric
 export function ProductCard({ product }: { product: ProductCardData }) {
   const price = getPriceLabel(toPricing(product))
   return (
-    <Link
+    <CatalogCard
       href={`/${product.categorySlug}/${product.slug}`}
-      className="rounded-2xl group flex h-full flex-col overflow-hidden border border-gold-200 bg-white transition hover:border-gold-400"
-    >
-      <div className="relative aspect-square overflow-hidden">
-        <SanityImage
-          image={product.mainImage}
-          alt=""
-          aspect={1}
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
-        />
-        {product.hasPatterns && product.patternCount > 0 && (
-          <span className="rounded-md absolute bottom-2 left-2 bg-white/90 px-2.5 py-1 text-xs font-medium text-brown-900">
-            {product.patternCount} motifs
-          </span>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col p-3">
-        {/* 2 lignes réservées : même hauteur de carte quel que soit le nom. */}
-        <h3 className="line-clamp-2 min-h-[2.5em] font-serif text-base leading-tight text-brown-900 sm:text-lg">
-          {product.title}
-        </h3>
-        <p className="mt-2 font-semibold text-ink-900">{price.main}</p>
-      </div>
-    </Link>
+      photos={product.mainImage ? [product.mainImage] : []}
+      alt={product.title ?? ''}
+      kicker={product.hasPatterns && product.patternCount > 0 ? `${product.patternCount} motifs` : null}
+      title={product.title ?? ''}
+      price={price.main}
+      priceSuffix={price.per ? PER_UNIT_SHORT[toPricing(product).unit] : null}
+    />
   )
 }

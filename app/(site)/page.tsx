@@ -2,12 +2,13 @@ import Link from 'next/link'
 import { CategoryCard, ProductCard } from '@/components/catalog/cards'
 import { AvailabilityBadge } from '@/components/catalog/badges'
 import { ChevronRightIcon } from '@/components/ui/icons'
-import { CardPhotos } from '@/components/catalog/CardPhotos'
+import { CatalogCard } from '@/components/catalog/CatalogCard'
+import { formatPrice } from '@/lib/format'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { WhyUs } from '@/components/home/WhyUs'
 import { RealisationGrid } from '@/components/home/Realisations'
 import { ExpandableGrid } from '@/components/ui/ExpandableGrid'
-import { evenSlice } from '@/lib/display'
+import { PER_UNIT_SHORT, evenSlice } from '@/lib/display'
 import { getHome } from '@/sanity/lib/data'
 import type { HOME_QUERY_RESULT } from '@/sanity/types'
 
@@ -83,18 +84,18 @@ export default async function HomePage() {
             </h2>
             <ExpandableGrid className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" label="Voir plus de motifs">
               {patterns.map((p) => (
-                <Link key={p._id} href={`/${p.categorySlug}/${p.productSlug}/${encodeURIComponent(p.code ?? "")}`} className="group block">
-                  <div className="rounded-2xl relative overflow-hidden border border-gold-200">
-                    <CardPhotos
-                      photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
-                      alt={`Motif ${p.code} – ${p.name}`}
-                      sizes="(min-width: 1024px) 270px, 50vw"
-                    />
-                    <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
-                  </div>
-                  <p className="pattern-code mt-2 text-brown-900">{p.code}</p>
-                  <p className="truncate text-sm text-brown-700">{p.name}</p>
-                </Link>
+                <CatalogCard
+                  key={p._id}
+                  href={`/${p.categorySlug}/${p.productSlug}/${encodeURIComponent(p.code ?? '')}`}
+                  photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
+                  alt={`Motif ${p.code} – ${p.name}`}
+                  kicker={p.productTitle}
+                  code={p.code}
+                  title={p.name ?? ''}
+                  price={formatPrice(p.priceOverride ?? p.basePrice ?? 0)}
+                  priceSuffix={p.unit ? PER_UNIT_SHORT[p.unit as keyof typeof PER_UNIT_SHORT] : null}
+                  badge={<AvailabilityBadge availability={p.availability} />}
+                />
               ))}
             </ExpandableGrid>
           </section>

@@ -11,6 +11,17 @@ const PER_UNIT: Record<Unit, string> = {
   metre: 'le mètre',
 }
 
+/** Suffixe court du prix sur les cartes (« / rouleau »). */
+export const PER_UNIT_SHORT: Record<Unit, string> = {
+  rouleau: '/ rouleau',
+  m2: '/ m²',
+  paquet: '/ paquet',
+  piece: '/ pièce',
+  feuille: '/ feuille',
+  bombe: '/ bombe',
+  metre: '/ mètre',
+}
+
 export interface PriceLabel {
   /** « 2 500 F » ou « 4 000 – 7 000 F » */
   main: string

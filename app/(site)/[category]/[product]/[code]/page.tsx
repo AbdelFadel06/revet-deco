@@ -9,7 +9,8 @@ import { toPricing } from '@/components/catalog/cards'
 import { PatternGallery, type GalleryPhoto } from '@/components/catalog/pattern/PatternGallery'
 import { PatternPurchase } from '@/components/catalog/pattern/PatternPurchase'
 import { patternHref } from '@/lib/routes'
-import { CardPhotos } from '@/components/catalog/CardPhotos'
+import { CatalogCard } from '@/components/catalog/CatalogCard'
+import { PER_UNIT_SHORT } from '@/lib/display'
 import { formatPrice } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import { AVAILABILITIES, type Availability } from '@/lib/types'
@@ -126,26 +127,17 @@ async function PatternContent({ params }: { params: PageProps<'/[category]/[prod
               .slice(0, data.similar.length % 2 === 0 ? undefined : -1)
               .map((p) => (
                 <li key={p._id}>
-                  <Link
+                  <CatalogCard
                     href={patternHref(category, product, p.code)}
-                    className="rounded-2xl overflow-hidden group flex h-full flex-col border border-gold-200 bg-white transition hover:border-gold-400"
-                  >
-                    <div className="relative overflow-hidden">
-                      <CardPhotos
-                        photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
-                        alt={`Motif ${p.code} – ${p.name}`}
-                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                      />
-                      <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
-                    </div>
-                    <div className="flex flex-1 flex-col p-3">
-                      <p className="pattern-code text-base text-brown-900">{p.code}</p>
-                      <p className="truncate text-sm text-brown-700">{p.name}</p>
-                      <p className="mt-auto pt-1 text-sm font-semibold text-ink-900">
-                        {formatPrice(p.priceOverride ?? basePrice)}
-                      </p>
-                    </div>
-                  </Link>
+                    photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
+                    alt={`Motif ${p.code} – ${p.name}`}
+                    kicker={data.product?.title}
+                    code={p.code}
+                    title={p.name ?? ''}
+                    price={formatPrice(p.priceOverride ?? basePrice)}
+                    priceSuffix={PER_UNIT_SHORT[pricing.unit]}
+                    badge={<AvailabilityBadge availability={p.availability} />}
+                  />
                 </li>
               ))}
           </ul>

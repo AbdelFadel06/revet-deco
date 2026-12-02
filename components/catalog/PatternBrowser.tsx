@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CloseIcon } from '@/components/ui/icons'
 import { FilterSelect } from '@/components/ui/FilterSelect'
-import { CardPhotos } from '@/components/catalog/CardPhotos'
+import { CatalogCard } from '@/components/catalog/CatalogCard'
+import { PER_UNIT_SHORT } from '@/lib/display'
 import type { SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
 import { formatPrice } from '@/lib/format'
@@ -92,29 +93,22 @@ export function PatternBrowser({ product, families, patterns }: Props) {
           const out = p.availability === 'epuise'
           return (
             <li key={p._id} id={p.code}>
-              <a
+              <CatalogCard
                 href={hrefOf(p.code)}
                 onClick={(e) => {
                   e.preventDefault()
                   open(p.code)
                 }}
-                className="rounded-2xl group flex w-full flex-col overflow-hidden border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900"
-              >
-                <div className="relative">
-                  <CardPhotos
-                    photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
-                    alt={`Motif ${p.code} – ${p.name}`}
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                    dimmed={out}
-                  />
-                  <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
-                </div>
-                <div className="p-2.5">
-                  <p className="pattern-code text-base text-brown-900">{p.code}</p>
-                  <p className="truncate text-sm text-brown-700">{p.name}</p>
-                  <p className="mt-1 text-sm font-semibold text-ink-900">{formatPrice(p.priceOverride ?? basePrice)}</p>
-                </div>
-              </a>
+                photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
+                alt={`Motif ${p.code} – ${p.name}`}
+                kicker={product.title}
+                code={p.code}
+                title={p.name}
+                price={formatPrice(p.priceOverride ?? basePrice)}
+                priceSuffix={PER_UNIT_SHORT[product.unit]}
+                badge={<AvailabilityBadge availability={p.availability} />}
+                dimmed={out}
+              />
             </li>
           )
         })}

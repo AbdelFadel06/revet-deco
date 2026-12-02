@@ -149,6 +149,9 @@ export const HOME_QUERY = defineQuery(`{
   "featuredPatterns": *[_type == "pattern" && isFeatured == true && availability != "epuise"]
     | order(code asc)[0...24]{
       ${PATTERN_CARD},
+      "productTitle": product->title,
+      "unit": product->unit,
+      "basePrice": product->priceTiers[minQty == 1][0].unitPrice,
       "productSlug": product->slug.current,
       "categorySlug": product->category->slug.current,
       "familySlug": family->slug.current
@@ -266,6 +269,8 @@ export const SEARCH_QUERY = defineQuery(`{
     | order(code asc)[0...48]{
       ${PATTERN_CARD},
       "productTitle": product->title,
+      "unit": product->unit,
+      "basePrice": product->priceTiers[minQty == 1][0].unitPrice,
       "productSlug": product->slug.current,
       "categorySlug": product->category->slug.current,
       "familySlug": family->slug.current

@@ -2,14 +2,15 @@
 
 import Link from 'next/link'
 import { useCallback, useMemo, useState } from 'react'
-import { CardPhotos } from '@/components/catalog/CardPhotos'
-import { SanityImage, type SanityImageData } from '@/components/ui/SanityImage'
+import type { SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
 import { getPriceLabel } from '@/lib/display'
 import { formatPrice } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import type { PriceTier, Unit } from '@/lib/types'
 import { AvailabilityBadge, FeatureChips } from './badges'
+import { CatalogCard } from '@/components/catalog/CatalogCard'
+import { PER_UNIT_SHORT } from '@/lib/display'
 import { FilterSelect } from '@/components/ui/FilterSelect'
 import { PatternSheet, type BrowserPattern } from './PatternBrowser'
 import { usePatternRoute } from './pattern/usePatternRoute'
@@ -201,9 +202,6 @@ function ProductSummary({ product }: { product: CategoryProduct }) {
   )
 }
 
-const tileClass =
-  'group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900'
-
 function PatternTile({
   item,
   showProduct,
@@ -216,54 +214,39 @@ function PatternTile({
   onOpen: () => void
 }) {
   const { pattern: p, product } = item
-  const out = p.availability === 'epuise'
   const price = p.priceOverride ?? getTierPrice(product.priceTiers, 1)
   return (
-    <a
+    <CatalogCard
       href={href}
       onClick={(e) => {
         e.preventDefault()
         onOpen()
       }}
-      className={tileClass}
-    >
-      <div className="relative overflow-hidden">
-        <CardPhotos
-          photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
-          alt={`Motif ${p.code} – ${p.name}`}
-          sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-          dimmed={out}
-        />
-        <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
-      </div>
-      <div className="flex flex-1 flex-col p-3">
-        {showProduct && <p className="truncate text-xs uppercase tracking-wide text-brown-700/80">{product.title}</p>}
-        <p className="pattern-code text-base text-brown-900">{p.code}</p>
-        <p className="truncate text-sm text-brown-700">{p.name}</p>
-        <p className="mt-auto pt-1 text-sm font-semibold text-ink-900">{formatPrice(price)}</p>
-      </div>
-    </a>
+      photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
+      alt={`Motif ${p.code} – ${p.name}`}
+      kicker={showProduct ? product.title : product.title}
+      code={p.code}
+      title={p.name}
+      price={formatPrice(price)}
+      priceSuffix={PER_UNIT_SHORT[product.unit]}
+      badge={<AvailabilityBadge availability={p.availability} />}
+      dimmed={p.availability === 'epuise'}
+    />
   )
 }
 
 function ProductTile({ product }: { product: CategoryProduct }) {
   const price = getPriceLabel({ unit: product.unit, priceTiers: product.priceTiers, priceRange: product.priceRange })
   return (
-    <Link href={product.href} className={tileClass}>
-      <div className="relative overflow-hidden">
-        <SanityImage
-          image={product.image}
-          alt=""
-          aspect={1}
-          sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-          className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-3">
-        <p className="text-xs uppercase tracking-wide text-brown-700/80">Produit</p>
-        <p className="line-clamp-2 font-serif text-base leading-tight text-brown-900">{product.title}</p>
-        <p className="mt-auto pt-1 text-sm font-semibold text-ink-900">{price.main}</p>
-      </div>
-    </Link>
+    <CatalogCard
+      href={product.href}
+      photos={product.image ? [product.image] : []}
+      alt={product.title}
+      kicker="Produit"
+      title={product.title}
+      price={price.main}
+      priceSuffix={price.per ? PER_UNIT_SHORT[product.unit] : null}
+    />
   )
 }
+

@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
-import { CardPhotos } from '@/components/catalog/CardPhotos'
+import { CatalogCard } from '@/components/catalog/CatalogCard'
+import { PER_UNIT_SHORT } from '@/lib/display'
 import { ProductCard } from '@/components/catalog/cards'
 import { SearchIcon } from '@/components/ui/icons'
 import { BrandLoader } from '@/components/ui/BrandLoader'
@@ -92,25 +93,17 @@ async function Results({ q }: { q: string }) {
           <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {found.map((p) => (
               <li key={p._id}>
-                <Link
+                <CatalogCard
                   href={patternHref(p.categorySlug!, p.productSlug!, p.code!)}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold-200 bg-white transition hover:border-gold-400"
-                >
-                  <CardPhotos
-                    photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
-                    alt={`Motif ${p.code} – ${p.name}`}
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                    dimmed={p.availability === 'epuise'}
-                  />
-                  <div className="flex flex-1 flex-col p-3">
-                    <p className="truncate text-xs uppercase tracking-wide text-brown-700/80">{p.productTitle}</p>
-                    <p className="pattern-code text-base text-brown-900">{p.code}</p>
-                    <p className="truncate text-sm text-brown-700">{p.name}</p>
-                    {p.priceOverride != null && (
-                      <p className="mt-auto pt-1 text-sm font-semibold text-ink-900">{formatPrice(p.priceOverride)}</p>
-                    )}
-                  </div>
-                </Link>
+                  photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
+                  alt={`Motif ${p.code} – ${p.name}`}
+                  kicker={p.productTitle}
+                  code={p.code}
+                  title={p.name ?? ''}
+                  price={formatPrice(p.priceOverride ?? p.basePrice ?? 0)}
+                  priceSuffix={p.unit ? PER_UNIT_SHORT[p.unit as keyof typeof PER_UNIT_SHORT] : null}
+                  dimmed={p.availability === 'epuise'}
+                />
               </li>
             ))}
           </ul>
