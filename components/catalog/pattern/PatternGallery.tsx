@@ -69,16 +69,8 @@ export function PatternGallery({
                 priority={priority && i === 0}
                 loading={i <= index + 1 ? 'eager' : 'lazy'}
               />
-              {p.isRender && (
-                <span className="absolute left-3 top-3 bg-brown-900/85 px-2.5 py-1 text-xs font-medium text-gold-200">
-                  Simulation indicative
-                </span>
-              )}
-              {p.caption && (
-                <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink-900/70 to-transparent px-3 pb-2.5 pt-8 text-sm text-white">
-                  {p.caption}
-                </figcaption>
-              )}
+              {/* Images simples : ni « Simulation indicative » ni légende posée dessus
+                  (décision du 2026-12-02) ; la légende reste dans le texte alternatif. */}
             </figure>
           ))}
         </div>

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { CategoryCard, ProductCard } from '@/components/catalog/cards'
 import { AvailabilityBadge } from '@/components/catalog/badges'
 import { ChevronRightIcon } from '@/components/ui/icons'
-import { SanityImage } from '@/components/ui/SanityImage'
+import { CardPhotos } from '@/components/catalog/CardPhotos'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { WhyUs } from '@/components/home/WhyUs'
 import { RealisationGrid } from '@/components/home/Realisations'
@@ -85,12 +85,10 @@ export default async function HomePage() {
               {patterns.map((p) => (
                 <Link key={p._id} href={`/${p.categorySlug}/${p.productSlug}/${encodeURIComponent(p.code ?? "")}`} className="group block">
                   <div className="rounded-2xl relative overflow-hidden border border-gold-200">
-                    <SanityImage
-                      image={p.image}
+                    <CardPhotos
+                      photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
                       alt={`Motif ${p.code} – ${p.name}`}
-                      aspect={1}
                       sizes="(min-width: 1024px) 270px, 50vw"
-                      className="aspect-square w-full object-cover transition group-hover:scale-[1.03]"
                     />
                     <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
                   </div>

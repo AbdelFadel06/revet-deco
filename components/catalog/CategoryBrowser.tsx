@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useMemo, useState } from 'react'
+import { CardPhotos } from '@/components/catalog/CardPhotos'
 import { SanityImage, type SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
 import { getPriceLabel } from '@/lib/display'
@@ -255,12 +256,11 @@ function PatternTile({
       className={tileClass}
     >
       <div className="relative overflow-hidden">
-        <SanityImage
-          image={p.image}
+        <CardPhotos
+          photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
           alt={`Motif ${p.code} – ${p.name}`}
-          aspect={1}
           sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-          className={`aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03] ${out ? 'opacity-50 grayscale' : ''}`}
+          dimmed={out}
         />
         <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
       </div>

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CloseIcon } from '@/components/ui/icons'
-import { SanityImage, type SanityImageData } from '@/components/ui/SanityImage'
+import { CardPhotos } from '@/components/catalog/CardPhotos'
+import type { SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
 import { formatPrice } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
@@ -116,12 +117,11 @@ export function PatternBrowser({ product, families, patterns }: Props) {
                 className="rounded-2xl group flex w-full flex-col overflow-hidden border border-gold-200 bg-white text-left transition hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-brown-900"
               >
                 <div className="relative">
-                  <SanityImage
-                    image={p.image}
+                  <CardPhotos
+                    photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
                     alt={`Motif ${p.code} – ${p.name}`}
-                    aspect={1}
                     sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                    className={`aspect-square w-full object-cover ${out ? 'opacity-50 grayscale' : ''}`}
+                    dimmed={out}
                   />
                   <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
                 </div>

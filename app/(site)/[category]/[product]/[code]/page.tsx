@@ -9,7 +9,7 @@ import { toPricing } from '@/components/catalog/cards'
 import { PatternGallery, type GalleryPhoto } from '@/components/catalog/pattern/PatternGallery'
 import { PatternPurchase } from '@/components/catalog/pattern/PatternPurchase'
 import { patternHref } from '@/lib/routes'
-import { SanityImage } from '@/components/ui/SanityImage'
+import { CardPhotos } from '@/components/catalog/CardPhotos'
 import { formatPrice } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import { AVAILABILITIES, type Availability } from '@/lib/types'
@@ -131,12 +131,10 @@ async function PatternContent({ params }: { params: PageProps<'/[category]/[prod
                     className="rounded-2xl overflow-hidden group flex h-full flex-col border border-gold-200 bg-white transition hover:border-gold-400"
                   >
                     <div className="relative overflow-hidden">
-                      <SanityImage
-                        image={p.image}
+                      <CardPhotos
+                        photos={(p.photos.length > 0 ? p.photos : [p.image]).filter((x): x is NonNullable<typeof x> => Boolean(x))}
                         alt={`Motif ${p.code} – ${p.name}`}
-                        aspect={1}
                         sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                        className="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                       />
                       <AvailabilityBadge availability={p.availability} className="absolute left-2 top-2" />
                     </div>
