@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { ChevronRightIcon, CloseIcon, MenuIcon, PhoneIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
+import { ChevronRightIcon, CloseIcon, MenuIcon, PhoneIcon, SearchIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
 import { BrandMark } from '@/components/ui/BrandMark'
 import { formatBeninPhone } from '@/lib/format'
 import { CartButton } from './CartButton'
@@ -52,7 +52,7 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
           : 'bg-brown-900/95 text-cream-50 shadow-[0_1px_0_0_var(--color-gold-400)] backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:max-w-[100rem] lg:px-12 xl:px-20">
         <Link
           href="/"
           className={`flex items-center gap-2.5 ${overPhoto ? 'text-white' : 'text-gold-400'}`}
@@ -88,6 +88,15 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
               })}
             </ul>
           </nav>
+          <Link
+            href="/recherche"
+            aria-label="Rechercher un motif ou un produit"
+            className={`flex size-11 items-center justify-center rounded-xl transition ${
+              overPhoto ? 'text-white hover:bg-white/15' : 'text-gold-400 hover:bg-white/5'
+            }`}
+          >
+            <SearchIcon className="size-6" />
+          </Link>
           <CartButton tone={overPhoto ? 'light' : 'gold'} />
           <button
             type="button"

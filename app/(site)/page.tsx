@@ -54,21 +54,21 @@ export default async function HomePage() {
         </HeroCarousel>
       ) : (
         <section className="-mt-16 bg-brown-900 px-5 pb-16 pt-32 sm:px-8">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-7xl lg:max-w-[100rem] lg:px-12 xl:px-20">
             <HeroText ctaHref={firstCategory ? `/${firstCategory.slug}` : null} />
           </div>
         </section>
       )}
 
 
-      <div className="mx-auto w-full max-w-6xl px-4">
+      <div className="mx-auto w-full max-w-6xl px-4 lg:max-w-[100rem] lg:px-12 xl:px-20">
         {/* Catégories */}
         <section className="mt-14" aria-labelledby="cat-title">
           <h2 id="cat-title" className="text-center font-serif text-3xl text-brown-900">
             Nos univers
           </h2>
           <div className="mx-auto mt-2 h-px w-16 bg-gold-400" />
-          <div className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+          <div className="mx-auto mt-8 grid max-w-6xl lg:max-w-none grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
             {categories.map((c, i) => (
               <CategoryCard key={c._id} category={c} wideOnMobile={i === 0} />
             ))}

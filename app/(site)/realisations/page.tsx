@@ -13,7 +13,7 @@ export default async function RealisationsPage() {
   const items = await getRealisations()
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 lg:max-w-[100rem] lg:px-12 xl:px-20">
       <nav aria-label="Fil d’Ariane" className="text-sm text-brown-700">
         <Link href="/" className="hover:underline">
           Accueil

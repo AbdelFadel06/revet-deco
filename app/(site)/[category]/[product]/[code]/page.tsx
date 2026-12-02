@@ -61,7 +61,7 @@ async function PatternContent({ params }: { params: PageProps<'/[category]/[prod
   const basePrice = getTierPrice(pricing.priceTiers, 1)
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 lg:max-w-[100rem] lg:px-12 xl:px-20">
       <nav aria-label="Fil d’Ariane" className="text-sm text-brown-700">
         <Link href="/" className="hover:underline">
           Accueil

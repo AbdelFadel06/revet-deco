@@ -10,6 +10,7 @@ import { formatPrice } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import type { PriceTier, Unit } from '@/lib/types'
 import { AvailabilityBadge, FeatureChips } from './badges'
+import { FilterSelect } from '@/components/ui/FilterSelect'
 import { PatternSheet, type BrowserPattern } from './PatternBrowser'
 import { usePatternRoute } from './pattern/usePatternRoute'
 
@@ -93,7 +94,7 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
     (code: string) => `${productOfCode.get(code)?.href ?? categoryPath}/${encodeURIComponent(code)}`,
     [productOfCode, categoryPath],
   )
-  const { selectedCode, open, close } = usePatternRoute(codes, hrefOf, categoryPath)
+  const { selectedCode, open, close } = usePatternRoute(codes, hrefOf)
   const selectedProduct = selectedCode ? productOfCode.get(selectedCode) : undefined
   const selected =
     selectedCode && selectedProduct
@@ -107,27 +108,28 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
 
   return (
     <section aria-label="Produits et motifs">
-      {/* Filtres : produits */}
-      <div className="-mx-4 overflow-x-auto px-4 scrollbar-none">
-        <ul className="flex gap-2 pb-1" aria-label="Filtrer par produit">
-          <Chip active={!activeProduct} onClick={() => chooseProduct(null)} label="Tout voir" count={allItems.length} />
-          {products.map((p) => (
-            <Chip key={p.id} active={activeProduct?.id === p.id} onClick={() => chooseProduct(p.slug)} label={p.title} count={countOf(p)} />
-          ))}
-        </ul>
+      {/* Filtres en listes déroulantes : produit, puis famille du produit choisi */}
+      <div className="flex flex-wrap items-end gap-3">
+        <FilterSelect
+          label="Produit"
+          className="w-full sm:w-64"
+          value={activeProduct?.slug ?? ''}
+          onChange={(v) => chooseProduct(v || null)}
+          options={[
+            { value: '', label: 'Tous les produits', count: allItems.length },
+            ...products.map((p) => ({ value: p.slug, label: p.title, count: countOf(p) })),
+          ]}
+        />
+        {families.length > 1 && (
+          <FilterSelect
+            label="Famille"
+            className="w-full sm:w-56"
+            value={activeFamily ?? ''}
+            onChange={(v) => chooseFamily(v || null)}
+            options={[{ value: '', label: 'Toutes les familles' }, ...families.map((f) => ({ value: f.slug, label: f.title, count: f.count }))]}
+          />
+        )}
       </div>
-
-      {/* Filtres : familles du produit choisi */}
-      {families.length > 1 && (
-        <div className="-mx-4 mt-2 overflow-x-auto px-4 scrollbar-none">
-          <ul className="flex gap-2 pb-1" aria-label="Filtrer par famille">
-            <Chip small active={!activeFamily} onClick={() => chooseFamily(null)} label="Toutes les familles" />
-            {families.map((f) => (
-              <Chip key={f.slug} small active={activeFamily === f.slug} onClick={() => chooseFamily(f.slug)} label={f.title} count={f.count} />
-            ))}
-          </ul>
-        </div>
-      )}
 
       {/* Rappel du produit choisi : prix, caractéristiques, fiche complète */}
       {activeProduct && <ProductSummary product={activeProduct} />}
@@ -180,36 +182,6 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
 }
 
 // ---------------------------------------------------------------------------
-
-function Chip({
-  label,
-  count,
-  active,
-  onClick,
-  small = false,
-}: {
-  label: string
-  count?: number
-  active: boolean
-  onClick: () => void
-  small?: boolean
-}) {
-  return (
-    <li className="shrink-0">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-pressed={active}
-        className={`rounded-xl flex items-center gap-1.5 border px-4 text-sm transition ${small ? 'min-h-10' : 'min-h-11'} ${
-          active ? 'border-brown-900 bg-brown-900 text-gold-200' : 'border-gold-200 bg-white text-brown-900 hover:border-gold-400'
-        }`}
-      >
-        {label}
-        {count != null && <span className={active ? 'text-gold-400' : 'text-brown-700/60'}>{count}</span>}
-      </button>
-    </li>
-  )
-}
 
 function ProductSummary({ product }: { product: CategoryProduct }) {
   const price = getPriceLabel({ unit: product.unit, priceTiers: product.priceTiers, priceRange: product.priceRange })

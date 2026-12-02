@@ -6,6 +6,7 @@
  *   npx tsx scripts/media/rendus-motifs.ts            # génère les images (contrôle)
  *   npx tsx scripts/media/rendus-motifs.ts --envoyer  # génère puis envoie dans Sanity
  *   … --code PP-M01                                   # un seul motif
+ *   … --refaire                                       # régénère aussi les rendus existants
  *
  * Idempotent : un motif qui a déjà une mise en situation en 1re photo (rendu ou
  * photo de pose légendée) est ignoré.
@@ -20,6 +21,8 @@ config({ path: '.env.local' })
 
 const ROOT = 'media-source'
 const SEND = process.argv.includes('--envoyer')
+/** Refait aussi les rendus déjà générés (photo clé « rendu »), pas les vraies photos de pose. */
+const REDO = process.argv.includes('--refaire')
 const ONLY = process.argv.includes('--code') ? process.argv[process.argv.indexOf('--code') + 1] : null
 
 type Room = 'chambre' | 'salon' | 'couloir' | 'salle-a-manger'
@@ -73,7 +76,8 @@ async function main() {
   for (const r of rows) {
     if (ONLY && r.code !== ONLY) continue
     const first = r.photos?.[0]
-    if (!first || first.caption || first.isRender) continue // déjà une mise en situation
+    if (!first || first.caption) continue // vraie photo de pose : on n'y touche pas
+    if (first.isRender && !(REDO && first._key === 'rendu')) continue // rendu déjà fait
     if (!r.swatch) {
       console.warn(`  ⚠ ${r.code} : pas de photo du motif seul`)
       continue

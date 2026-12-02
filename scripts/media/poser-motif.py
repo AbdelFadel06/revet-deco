@@ -95,6 +95,127 @@ def flatten(pattern: Image.Image) -> Image.Image:
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def connected_to_top(mask: np.ndarray) -> np.ndarray:
+    """Pixels du masque reliés (4-connexité) à la première ligne de l'image."""
+    h, w = mask.shape
+    seen = np.zeros((h, w), bool)
+    q: deque = deque((0, x) for x in range(w) if mask[0, x])
+    for _, x in q:
+        seen[0, x] = True
+    while q:
+        y, x = q.popleft()
+        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                seen[ny, nx] = True
+                q.append((ny, nx))
+    return seen.astype(np.float32)
+
+
+def floor_line(lum: np.ndarray, exp_lum: np.ndarray) -> int:
+    """Ligne du sol : sur les bords gauche et droit (rarement masqués par un meuble),
+    première ligne nettement plus sombre que le mur, sous le milieu de l'image."""
+    h, w = lum.shape
+    ys = []
+    for x in list(range(2, 10)) + list(range(w - 10, w - 2)):
+        col = lum[:, x] < exp_lum[:, x] * 0.7
+        below = np.where(col[h // 2:])[0]
+        if len(below):
+            ys.append(h // 2 + below[0])
+    return int(np.median(ys)) if ys else h
+
+
+def keep_wall_parts(mask: np.ndarray, lum: np.ndarray, wall_lum: float) -> np.ndarray:
+    """Composantes du masque : reliées au haut, grandes et claires, ou petites et très claires."""
+    h, w = mask.shape
+    keep = connected_to_top(mask).astype(bool)
+    rest = mask & ~keep
+    seen = np.zeros((h, w), bool)
+    for y0, x0 in zip(*np.nonzero(rest)):
+        if seen[y0, x0]:
+            continue
+        comp = [(y0, x0)]
+        seen[y0, x0] = True
+        q = deque(comp)
+        while q:
+            y, x = q.popleft()
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < h and 0 <= nx < w and rest[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    q.append((ny, nx))
+                    comp.append((ny, nx))
+        if len(comp) < 150:
+            continue
+        yy, xx = np.array(comp).T
+        mean = lum[yy, xx].mean()
+        # Grande zone assez claire, ou petite zone très claire (mur entre deux pieds).
+        if (len(comp) > 0.004 * h * w and mean > 0.75 * wall_lum) or mean > 0.88 * wall_lum:
+            keep[yy, xx] = True
+    return keep.astype(np.float32)
+
+
+def wall_by_difference(img: np.ndarray, region: np.ndarray) -> np.ndarray:
+    """Mur = pixels qui ressemblent au mur nu attendu à cet endroit (méthode « ecart »).
+    1. Couleur attendue du mur : moyenne locale (large) des pixels clairs et neutres.
+    2. Objet = teinte différente du mur (bois, osier, plante, métal) ou très sombre.
+       Les ombres portées (même teinte, plus sombres) restent du mur : elles seront
+       recouvertes, et la lumière d'origine les rend sur le motif.
+    Aucun « remplissage de proche en proche » : le mur coincé derrière un objet
+    (entre des pieds, derrière un vase) est trouvé aussi."""
+    f = np.asarray(Image.fromarray(img).filter(ImageFilter.GaussianBlur(0.8)), np.float32)
+    lum = f.mean(axis=2) + 1e-3
+    sat = f.max(axis=2) - f.min(axis=2)
+    seed = ((lum > 120) & (sat < 32) & (region > 0.5)).astype(np.float32)
+
+    def smooth(a: np.ndarray, r: float) -> np.ndarray:
+        """Flou gaussien approché (3 flous boîte successifs), en numpy pur."""
+        out = a.astype(np.float64)
+        k = max(1, int(round(r * 1.2)))
+        for _ in range(3):
+            for axis in (0, 1):
+                c = np.cumsum(np.pad(out, [(k + 1, k) if i == axis else (0, 0) for i in range(2)], mode="edge"), axis=axis)
+                hi = np.take(c, np.arange(2 * k + 1, c.shape[axis]), axis=axis)
+                lo = np.take(c, np.arange(0, c.shape[axis] - 2 * k - 1), axis=axis)
+                out = (hi - lo) / (2 * k + 1)
+        return out.astype(np.float32)
+
+    w = smooth(seed, 30) + 1e-4
+    exp_sat = smooth(sat * seed, 30) / w
+    exp_lum = smooth(lum * seed, 30) / w
+    exp_lum = np.where(smooth(seed, 30) > 0.02, exp_lum, lum.max())
+    # Objet = plus coloré que le mur attendu (bois, osier, feuillage, laiton) ou très sombre.
+    # Une ombre portée reste neutre (gris) : c'est du mur, recouvert puis ré-ombré.
+    # Saturation relative à la luminosité : une ombre chaude reste peu colorée pour sa
+    # luminosité (~0,35), le bois et l'osier le sont nettement plus (> 0,6).
+    ratio = sat / lum
+    exp_ratio = smooth(ratio * seed, 30) / w
+    obj = (ratio > exp_ratio + 0.30) | (sat > exp_sat + 60) | (lum < 45) | (lum < exp_lum * 0.55)
+    # Texture fine (feuillage, tressage, bouclette) : variation locale forte.
+    gx = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1]))
+    gy = np.abs(np.diff(lum, axis=0, prepend=lum[:1]))
+    texture = smooth(gx + gy, 1.5) > 16
+    obj = obj | texture
+    o = Image.fromarray((obj * 255).astype(np.uint8))
+    # Bouche les trous dans les objets, sans les grossir : le motif va jusqu'au bord
+    # de l'objet (sinon liseré blanc du mur d'origine).
+    o = o.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+    wall = region * (1 - np.asarray(o, np.float32) / 255)
+    # Sol : le mur s'arrête à la plinthe (reflets du mur sur un parquet brillant exclus).
+    floor_y = floor_line(lum, exp_lum)
+    wall[floor_y:] = 0
+    # Mur relié au haut de l'image, ou grande zone claire enfermée par un meuble
+    # (sous une console, entre les pieds d'une table). Linge gris, tapis exclus.
+    wall = wall * keep_wall_parts(wall > 0.5, lum, np.median(lum[seed > 0.5]) if seed.any() else 220.0)
+    # Bords des objets : les pixels clairs et neutres à moins de 6 px du mur sont du mur
+    # (sinon fin liseré blanc autour des pieds et des plateaux, visible sous un motif foncé).
+    near = np.asarray(Image.fromarray((wall > 0.5).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(13)), np.float32) / 255
+    wall_like = (lum > exp_lum * 0.72) & (ratio < exp_ratio + 0.12) & (region > 0.5)
+    wall = np.maximum(wall, near * wall_like)
+    wall[floor_y:] = 0
+    # Retire les miettes de mur isolées dans les objets.
+    m = Image.fromarray((wall * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
+    return np.asarray(m.filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255.0
+
+
 def tiled(pattern: Image.Image, w: int, h: int, tile_w: int) -> np.ndarray:
     """Motif répété tel quel, comme des lés posés côte à côte (tile_w px de large)."""
     tile_h = max(1, round(pattern.height * tile_w / pattern.width))
@@ -146,7 +267,12 @@ def main() -> None:
     cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
     if "hauteur_mur" in cfg and args.hauteur_mur == 2.6:
         args.hauteur_mur = cfg["hauteur_mur"]
-    wall = wall_mask(room)
+    if cfg.get("methode") == "ecart":
+        # Pièce vue de face, mur nu : toute l'image est candidate (sinon le plan du mur).
+        region = polys_mask((w, h), [cfg["plan"]]) if cfg.get("plan") else np.ones((h, w), np.float32)
+        wall = wall_by_difference(room, region)
+    else:
+        wall = wall_mask(room)
     # Zones de mur à forcer (coins que la détection automatique n'atteint pas).
     f = room.astype(np.float32)
     for it in cfg.get("mur", []):

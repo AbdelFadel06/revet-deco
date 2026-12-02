@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PortableText } from 'next-sanity'
 import { AvailabilityBadge, FeatureChips } from '@/components/catalog/badges'
-import { toPricing } from '@/components/catalog/cards'
+import { ProductCard, toPricing } from '@/components/catalog/cards'
+import { evenSlice } from '@/lib/display'
 import { PatternBrowser, type BrowserPattern } from '@/components/catalog/PatternBrowser'
 import { SimpleAddToCart } from '@/components/catalog/SimpleAddToCart'
 import { SanityImage } from '@/components/ui/SanityImage'
@@ -65,7 +66,7 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
   const showPatterns = data.hasPatterns && patterns.length > 0
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6 lg:max-w-[112rem] lg:px-8">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 lg:max-w-[100rem] lg:px-12 xl:px-20">
       <nav aria-label="Fil d’Ariane" className="text-sm text-brown-700">
         <Link href="/" className="hover:underline">
           Accueil
@@ -154,6 +155,23 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
           <div className="mt-3 text-ink-900 [&_li]:ml-5 [&_li]:list-disc [&_p]:mt-2">
             <PortableText value={data.installTips} />
           </div>
+        </section>
+      )}
+
+      {/* Vous aimerez aussi : autres produits de la catégorie, puis incontournables */}
+      {data.related.length > 0 && (
+        <section className="mt-16" aria-labelledby="related-title">
+          <h2 id="related-title" className="font-serif text-2xl text-brown-900 sm:text-3xl">
+            Vous aimerez aussi
+          </h2>
+          <div className="mt-2 h-px w-16 bg-gold-400" aria-hidden />
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            {evenSlice(data.related.slice(0, 4)).map((p) => (
+              <li key={p._id}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </div>

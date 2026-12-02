@@ -205,7 +205,15 @@ export const PRODUCT_QUERY = defineQuery(`
     "patterns": *[_type == "pattern" && product._ref == ^._id] | order(family->order asc, code asc){
       ${PATTERN_CARD},
       "familySlug": family->slug.current
-    }
+    },
+    // « Vous aimerez aussi » : d'abord la même catégorie, puis les incontournables.
+    "related": (
+      *[_type == "product" && _id != ^._id && category._ref == ^.category._ref]
+        | order(isFeatured desc, order asc, title asc)[0...8]
+      + *[_type == "product" && _id != ^._id && category._ref != ^.category._ref
+          && isFeatured == true && category->isVisible != false]
+        | order(order asc, title asc)[0...8]
+    )[0...8]{${PRODUCT_CARD}}
   }
 `)
 

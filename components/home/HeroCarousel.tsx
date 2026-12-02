@@ -115,7 +115,7 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
                   />
                 )}
                 {/* Cadre de la vidéo : plein écran sur mobile, vertical à droite sur ordinateur. */}
-                <div className="sm:rounded-3xl absolute inset-0 overflow-hidden sm:inset-auto sm:right-[7%] sm:top-1/2 sm:aspect-9/16 sm:h-[76%] sm:-translate-y-1/2 sm:shadow-2xl sm:ring-1 sm:ring-white/20">
+                <div className="sm:rounded-3xl absolute inset-0 overflow-hidden sm:inset-auto sm:right-[7%] lg:right-[max(3rem,calc((100vw-100rem)/2+3rem))] xl:right-[max(5rem,calc((100vw-100rem)/2+5rem))] sm:top-1/2 sm:aspect-9/16 sm:h-[76%] sm:-translate-y-1/2 sm:shadow-2xl sm:ring-1 sm:ring-white/20">
                   {/* Image d'attente : vraie image optimisée (prioritaire pour la 1re), visible
                       tant que la vidéo ne joue pas — et seule affichée sur réseau lent. */}
                   <SanityImage
@@ -161,7 +161,7 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink-900/80 via-ink-900/15 to-ink-900/30 sm:bg-linear-to-r sm:from-ink-900/75 sm:via-ink-900/25 sm:to-transparent" />
 
       {/* Contenu */}
-      <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-5 pb-16 sm:justify-center sm:px-8 sm:pb-0">
+      <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-5 pb-16 sm:justify-center sm:px-8 sm:pb-0 lg:max-w-[100rem] lg:px-12 xl:px-20">
         <div className="pointer-events-auto max-w-2xl sm:max-w-xl">{children}</div>
       </div>
 

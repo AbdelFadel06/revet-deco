@@ -28,7 +28,7 @@ export function Footer({ settings }: { settings: SETTINGS_QUERY_RESULT }) {
 
   return (
     <footer className="mt-16 bg-brown-900 pb-24 text-cream-50/85 md:pb-10">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:max-w-[100rem] lg:px-12 xl:px-20">
         {/* Identité */}
         <div>
           {/* Logo officiel (monogramme + nom + slogan) */}

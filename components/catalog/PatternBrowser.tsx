@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CloseIcon } from '@/components/ui/icons'
+import { FilterSelect } from '@/components/ui/FilterSelect'
 import { CardPhotos } from '@/components/catalog/CardPhotos'
 import type { SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
@@ -49,7 +50,7 @@ export function PatternBrowser({ product, families, patterns }: Props) {
     [product.categorySlug, product.slug],
   )
   const codes = useMemo(() => patterns.map((p) => p.code), [patterns])
-  const { selectedCode, open, close } = usePatternRoute(codes, hrefOf, `/${product.categorySlug}/${product.slug}`)
+  const { selectedCode, open, close } = usePatternRoute(codes, hrefOf)
   const selected = selectedCode ? (patterns.find((p) => p.code === selectedCode) ?? null) : null
 
   // Pagination : remise à zéro quand on change de famille.
@@ -77,30 +78,13 @@ export function PatternBrowser({ product, families, patterns }: Props) {
       </div>
 
       {families.length > 1 && (
-        <div className="-mx-4 mt-4 overflow-x-auto px-4 scrollbar-none">
-          <ul className="flex gap-2" role="tablist" aria-label="Familles de motifs">
-            {[{ slug: ALL, title: 'Tous', count: patterns.length }, ...families].map((f) => {
-              const active = f.slug === family
-              return (
-                <li key={f.slug} className="shrink-0">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => chooseFamily(f.slug)}
-                    className={`rounded-xl min-h-11 border px-4 text-sm transition ${
-                      active
-                        ? 'border-brown-900 bg-brown-900 text-gold-200'
-                        : 'border-gold-200 bg-white text-brown-900 hover:border-gold-400'
-                    }`}
-                  >
-                    {f.title} <span className={active ? 'text-gold-400' : 'text-brown-700/70'}>{f.count}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+        <FilterSelect
+          label="Famille"
+          className="mt-4 w-full sm:w-64"
+          value={family}
+          onChange={chooseFamily}
+          options={[{ value: ALL, label: 'Toutes les familles', count: patterns.length }, ...families.map((f) => ({ value: f.slug, label: f.title, count: f.count }))]}
+        />
       )}
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
