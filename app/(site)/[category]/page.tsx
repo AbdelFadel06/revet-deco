@@ -67,7 +67,7 @@ async function CategoryContent({ params }: { params: PageProps<'/[category]'>['p
     })
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-6 sm:pt-8">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-6 sm:pt-8 lg:max-w-[112rem] lg:px-8">
       {/* En-tête léger, sur fond blanc */}
       <nav aria-label="Fil d’Ariane" className="text-sm text-brown-700">
         <Link href="/" className="hover:text-brown-900 hover:underline">

@@ -65,7 +65,7 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
   const showPatterns = data.hasPatterns && patterns.length > 0
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 lg:max-w-[112rem] lg:px-8">
       <nav aria-label="Fil d’Ariane" className="text-sm text-brown-700">
         <Link href="/" className="hover:underline">
           Accueil
