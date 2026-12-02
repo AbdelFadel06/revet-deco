@@ -31,6 +31,17 @@ export function SearchPanel({ open, onClose }: { open: boolean; onClose: () => v
   const [hits, setHits] = useState<{ patterns: Hit[]; products: Hit[] } | null>(null)
   const [loading, setLoading] = useState(false)
 
+  // Chaque ouverture repart d'un champ vide (pas l'ancienne recherche), quelle que soit
+  // la façon dont le bloc a été fermé (croix, Échap, loupe, clic sur un résultat).
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) {
+      setQ('')
+      setHits(null)
+    }
+  }
+
   // Focus à l'ouverture ; Échap ferme.
   useEffect(() => {
     if (!open) return
