@@ -81,10 +81,10 @@ export function PatternBrowser({ product, families, patterns }: Props) {
       {families.length > 1 && (
         <FilterSelect
           label="Famille"
-          className="mt-4 w-full sm:w-64"
+          className="mt-4 inline-block"
           value={family}
           onChange={chooseFamily}
-          options={[{ value: ALL, label: 'Toutes les familles', count: patterns.length }, ...families.map((f) => ({ value: f.slug, label: f.title, count: f.count }))]}
+          options={[{ value: ALL, label: 'Tout', count: patterns.length }, ...families.map((f) => ({ value: f.slug, label: f.title, count: f.count }))]}
         />
       )}
 

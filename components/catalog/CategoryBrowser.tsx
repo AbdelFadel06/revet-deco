@@ -110,24 +110,25 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
   return (
     <section aria-label="Produits et motifs">
       {/* Filtres en listes déroulantes : produit, puis famille du produit choisi */}
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="flex items-center justify-between gap-3 border-y border-gold-200 py-5">
         <FilterSelect
-          label="Produit"
-          className="w-full sm:w-64"
+          label="Filtrer"
+          className="min-w-0 max-w-[55%] sm:max-w-sm"
           value={activeProduct?.slug ?? ''}
           onChange={(v) => chooseProduct(v || null)}
           options={[
-            { value: '', label: 'Tous les produits', count: allItems.length },
+            { value: '', label: 'Tout', count: allItems.length },
             ...products.map((p) => ({ value: p.slug, label: p.title, count: countOf(p) })),
           ]}
         />
         {families.length > 1 && (
           <FilterSelect
             label="Famille"
-            className="w-full sm:w-56"
+            variant="outline"
+            className="min-w-0 flex-1 sm:max-w-xs sm:flex-none"
             value={activeFamily ?? ''}
             onChange={(v) => chooseFamily(v || null)}
-            options={[{ value: '', label: 'Toutes les familles' }, ...families.map((f) => ({ value: f.slug, label: f.title, count: f.count }))]}
+            options={[{ value: '', label: 'Toutes' }, ...families.map((f) => ({ value: f.slug, label: f.title, count: f.count }))]}
           />
         )}
       </div>
@@ -187,7 +188,7 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
 function ProductSummary({ product }: { product: CategoryProduct }) {
   const price = getPriceLabel({ unit: product.unit, priceTiers: product.priceTiers, priceRange: product.priceRange })
   return (
-    <div className="mt-4 flex flex-col gap-3 border-y border-gold-200 py-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-gold-200 py-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-col gap-2">
         <p className="text-ink-900">
           <span className="font-semibold">{price.main}</span> <span className="text-brown-700">{price.per}</span>
