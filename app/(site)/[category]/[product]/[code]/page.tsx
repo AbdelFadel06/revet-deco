@@ -11,7 +11,7 @@ import { PatternPurchase } from '@/components/catalog/pattern/PatternPurchase'
 import { patternHref } from '@/lib/routes'
 import { CatalogCard } from '@/components/catalog/CatalogCard'
 import { PER_UNIT_SHORT } from '@/lib/display'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, priceOrAsk } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import { AVAILABILITIES, type Availability } from '@/lib/types'
 import { getPattern, getPatternParams } from '@/sanity/lib/data'
@@ -134,7 +134,7 @@ async function PatternContent({ params }: { params: PageProps<'/[category]/[prod
                     kicker={data.product?.title}
                     code={p.code}
                     title={p.name ?? ''}
-                    price={formatPrice(p.priceOverride ?? basePrice)}
+                    price={priceOrAsk(p.priceOverride ?? basePrice)}
                     priceSuffix={PER_UNIT_SHORT[pricing.unit]}
                     badge={<AvailabilityBadge availability={p.availability} />}
                   />

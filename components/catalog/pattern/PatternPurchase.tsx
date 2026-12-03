@@ -104,7 +104,13 @@ export function PatternPurchase({
 
       <div>
         <p className="text-2xl font-semibold text-ink-900">
-          {formatPrice(unitPrice)} <span className="text-base font-normal text-brown-700">/ {unitLabel(product.unit, 1)}</span>
+          {unitPrice > 0 ? (
+            <>
+              {formatPrice(unitPrice)} <span className="text-base font-normal text-brown-700">/ {unitLabel(product.unit, 1)}</span>
+            </>
+          ) : (
+            'Prix sur demande'
+          )}
         </p>
         {next && (
           <p className="mt-1 text-sm font-medium text-status-ok">
@@ -138,7 +144,7 @@ export function PatternPurchase({
                 <CheckIcon className="size-5" /> Ajouté au panier
               </>
             ) : (
-              `Ajouter · ${formatPrice(unitPrice * qty)}`
+              unitPrice > 0 ? `Ajouter · ${formatPrice(unitPrice * qty)}` : 'Ajouter au panier'
             )}
           </button>
         </div>

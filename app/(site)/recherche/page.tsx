@@ -7,7 +7,7 @@ import { PER_UNIT_SHORT } from '@/lib/display'
 import { ProductCard } from '@/components/catalog/cards'
 import { SearchIcon } from '@/components/ui/icons'
 import { BrandLoader } from '@/components/ui/BrandLoader'
-import { formatPrice, normalizeCode } from '@/lib/format'
+import { normalizeCode, priceOrAsk } from '@/lib/format'
 import { patternHref } from '@/lib/routes'
 import { search } from '@/sanity/lib/data'
 
@@ -100,7 +100,7 @@ async function Results({ q }: { q: string }) {
                   kicker={p.productTitle}
                   code={p.code}
                   title={p.name ?? ''}
-                  price={formatPrice(p.priceOverride ?? p.basePrice ?? 0)}
+                  price={priceOrAsk(p.priceOverride ?? p.basePrice ?? 0)}
                   priceSuffix={p.unit ? PER_UNIT_SHORT[p.unit as keyof typeof PER_UNIT_SHORT] : null}
                   dimmed={p.availability === 'epuise'}
                 />

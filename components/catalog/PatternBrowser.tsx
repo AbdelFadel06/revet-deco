@@ -7,7 +7,7 @@ import { CatalogCard } from '@/components/catalog/CatalogCard'
 import { PER_UNIT_SHORT } from '@/lib/display'
 import type { SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
-import { formatPrice } from '@/lib/format'
+import { priceOrAsk } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import type { Availability } from '@/lib/types'
 import { AvailabilityBadge } from './badges'
@@ -104,8 +104,8 @@ export function PatternBrowser({ product, families, patterns }: Props) {
                 kicker={product.title}
                 code={p.code}
                 title={p.name}
-                price={formatPrice(p.priceOverride ?? basePrice)}
-                priceSuffix={PER_UNIT_SHORT[product.unit]}
+                price={priceOrAsk(p.priceOverride ?? basePrice)}
+                priceSuffix={(p.priceOverride ?? basePrice) > 0 ? PER_UNIT_SHORT[product.unit] : null}
                 badge={<AvailabilityBadge availability={p.availability} />}
                 dimmed={out}
               />

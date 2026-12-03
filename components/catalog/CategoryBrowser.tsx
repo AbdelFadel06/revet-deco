@@ -5,7 +5,7 @@ import { useCallback, useMemo, useState } from 'react'
 import type { SanityImageData } from '@/components/ui/SanityImage'
 import { useUrlState } from '@/components/ui/useUrlState'
 import { getPriceLabel } from '@/lib/display'
-import { formatPrice } from '@/lib/format'
+import { priceOrAsk } from '@/lib/format'
 import { getTierPrice } from '@/lib/pricing'
 import type { PriceTier, Unit } from '@/lib/types'
 import { AvailabilityBadge, FeatureChips } from './badges'
@@ -228,8 +228,8 @@ function PatternTile({
       kicker={showProduct ? product.title : product.title}
       code={p.code}
       title={p.name}
-      price={formatPrice(price)}
-      priceSuffix={PER_UNIT_SHORT[product.unit]}
+      price={priceOrAsk(price)}
+      priceSuffix={price > 0 ? PER_UNIT_SHORT[product.unit] : null}
       badge={<AvailabilityBadge availability={p.availability} />}
       dimmed={p.availability === 'epuise'}
     />

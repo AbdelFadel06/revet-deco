@@ -37,3 +37,8 @@ export function formatBeninPhone(international: string): string {
   if (!m) return international
   return m[1].replace(/(\d{2})(?=\d)/g, '$1 ')
 }
+
+/** Prix affiché, ou « Prix sur demande » si aucun prix n'est encore saisi (0). */
+export function priceOrAsk(amount: number): string {
+  return amount > 0 ? formatPrice(amount) : 'Prix sur demande'
+}

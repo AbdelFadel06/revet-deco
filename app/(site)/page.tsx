@@ -3,7 +3,7 @@ import { CategoryCard, ProductCard } from '@/components/catalog/cards'
 import { AvailabilityBadge } from '@/components/catalog/badges'
 import { ChevronRightIcon } from '@/components/ui/icons'
 import { CatalogCard } from '@/components/catalog/CatalogCard'
-import { formatPrice } from '@/lib/format'
+import { priceOrAsk } from '@/lib/format'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { WhyUs } from '@/components/home/WhyUs'
 import { RealisationGrid } from '@/components/home/Realisations'
@@ -92,7 +92,7 @@ export default async function HomePage() {
                   kicker={p.productTitle}
                   code={p.code}
                   title={p.name ?? ''}
-                  price={formatPrice(p.priceOverride ?? p.basePrice ?? 0)}
+                  price={priceOrAsk(p.priceOverride ?? p.basePrice ?? 0)}
                   priceSuffix={p.unit ? PER_UNIT_SHORT[p.unit as keyof typeof PER_UNIT_SHORT] : null}
                   badge={<AvailabilityBadge availability={p.availability} />}
                 />

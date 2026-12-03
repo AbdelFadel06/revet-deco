@@ -25,7 +25,9 @@ export async function GET(req: NextRequest) {
           kicker: p.productTitle,
           code: p.code,
           title: p.name,
-          price: `${formatPrice(p.priceOverride ?? p.basePrice ?? 0)}${p.unit ? ` ${PER_UNIT_SHORT[p.unit as Unit]}` : ''}`,
+          price: (p.priceOverride ?? p.basePrice ?? 0) > 0
+            ? `${formatPrice(p.priceOverride ?? p.basePrice ?? 0)}${p.unit ? ` ${PER_UNIT_SHORT[p.unit as Unit]}` : ''}`
+            : 'Prix sur demande',
           image: p.photos[0] ?? p.image,
         })),
       products: products.slice(0, 4).map((p) => {
