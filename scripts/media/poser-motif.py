@@ -216,11 +216,24 @@ def wall_by_difference(img: np.ndarray, region: np.ndarray) -> np.ndarray:
     return np.asarray(m.filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255.0
 
 
-def tiled(pattern: Image.Image, w: int, h: int, tile_w: int) -> np.ndarray:
-    """Motif répété tel quel, comme des lés posés côte à côte (tile_w px de large)."""
+def tiled(pattern: Image.Image, w: int, h: int, tile_w: int, mirror: bool = False) -> np.ndarray:
+    """Motif répété comme des lés posés côte à côte (tile_w px de large).
+    mirror : chaque répétition est retournée (raccords invisibles sur les textures)."""
     tile_h = max(1, round(pattern.height * tile_w / pattern.width))
     a = np.asarray(pattern.convert("RGB").resize((tile_w, tile_h), Image.LANCZOS))
-    return np.tile(a, (h // tile_h + 2, w // tile_w + 2, 1))[:h, :w].astype(np.float32)
+    if mirror:
+        a = np.concatenate([np.concatenate([a, a[:, ::-1]], 1), np.concatenate([a[::-1], a[::-1, ::-1]], 1)], 0)
+    th, tw = a.shape[:2]
+    return np.tile(a, (h // th + 2, w // tw + 2, 1))[:h, :w].astype(np.float32)
+
+
+def crop_center(pattern: Image.Image, inset: float) -> Image.Image:
+    """Retire une marge (fraction) sur chaque bord : plis et ombres des bords de la photo."""
+    if inset <= 0:
+        return pattern
+    w, h = pattern.size
+    dx, dy = round(w * inset), round(h * inset)
+    return pattern.crop((dx, dy, w - dx, h - dy))
 
 
 def covered(pattern: Image.Image, box: tuple[int, int, int, int], w: int, h: int) -> np.ndarray:
@@ -258,6 +271,8 @@ def main() -> None:
     ap.add_argument("--mode", choices=["repeter", "couvrir"], default="repeter",
                     help="repeter : petits motifs, lambris ; couvrir : marbres et grands motifs")
     ap.add_argument("--masque", help="enregistre aussi le masque du mur (contrôle)")
+    ap.add_argument("--miroir", action="store_true", help="répétition en miroir (textures, sans raccord visible)")
+    ap.add_argument("--recadrage", type=float, default=0.0, help="marge retirée sur chaque bord de la photo (0 à 0,3)")
     args = ap.parse_args()
 
     room = np.asarray(Image.open(args.piece).convert("RGB"))
@@ -291,7 +306,7 @@ def main() -> None:
     wall_px = (rows.max() - rows.min() + 1) if len(rows) else h
     # Le mur visible s'arrête derrière les meubles : on compte ~70 % de sa hauteur réelle.
     px_per_m = wall_px / (args.hauteur_mur * 0.7)
-    motif = flatten(Image.open(args.motif))
+    motif = flatten(crop_center(Image.open(args.motif), args.recadrage))
     plan = cfg.get("plan")
     if plan:
         # Mur vu de biais : on ne garde que ce mur (pas le plafond ni les murs voisins).
@@ -311,7 +326,7 @@ def main() -> None:
         ys, xs = np.where(m > 0.5)
         pat = covered(motif, (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1), w, h)
     else:
-        pat = tiled(motif, w, h, max(40, round(args.le * px_per_m)))
+        pat = tiled(motif, w, h, max(40, round(args.le * px_per_m)), mirror=args.miroir)
 
     # Éclairage d'origine du mur, lissé (garde ombres et dégradés, pas le grain).
     lum = room.astype(np.float32).mean(axis=2)

@@ -28,22 +28,19 @@ const ONLY = process.argv.includes('--code') ? process.argv[process.argv.indexOf
 type Room = 'chambre' | 'salon' | 'couloir' | 'salle-a-manger'
 
 /** Pièces par famille de motifs (le style de la pièce va avec le motif) ; on alterne. */
-const ROOMS_BY_FAMILY: Record<string, Room[]> = {
-  marbre: ['salon', 'salle-a-manger', 'chambre'],
-  floral: ['chambre', 'salon'],
-  lambris: ['couloir', 'chambre'],
-  relief: ['salon', 'couloir'],
-  'brique-pierre': ['couloir', 'salon'],
-  'art-deco': ['couloir', 'chambre', 'salle-a-manger'],
-  'uni-texture': ['chambre', 'salon', 'salle-a-manger'],
-}
-const DEFAULT_ROOMS: Room[] = ['chambre', 'salon', 'couloir', 'salle-a-manger']
+/** Pièces validées par la boutique (2026-12-03) : chambre et salon, en alternance. */
+const ROOMS_BY_FAMILY: Record<string, Room[]> = {}
+const DEFAULT_ROOMS: Room[] = ['chambre', 'salon']
 
 /** Marbres « en une pièce » (pas de répétition visible), sauf motifs géométriques. */
-const COVER_FAMILIES = new Set(['marbre'])
-const REPEAT_CODES = new Set(['PP-M01'])
+const COVER_FAMILIES = new Set(['marbre', 'marbre-fluide', 'boise'])
+/** Textures unies : centre de la photo, répété en miroir (raccords invisibles). */
+const MIRROR_FAMILIES = new Set(['uni-texture'])
+/** Motifs dessinés : répétés tels quels (le miroir déformerait le dessin), bords recadrés. */
+const CROP_FAMILIES = new Set(['floral', 'geometrique-lames'])
+const REPEAT_CODES = new Set<string>()
 /** Photos de motif en gros plan (flou, éclairage inégal) : une seule pièce, sinon quadrillage. */
-const COVER_CODES = new Set(['PP-L04', 'IN-U01'])
+const COVER_CODES = new Set<string>()
 /** Largeur réelle d'une répétition du motif (m) : lé de 60 cm par défaut. */
 const TILE_BY_FAMILY: Record<string, number> = { relief: 0.5 }
 
@@ -62,7 +59,8 @@ async function main() {
   })
 
   const rows = await client.fetch<Row[]>(
-    `*[_type == "pattern" && !(_id in path("drafts.**")) && product->category->slug.current == "revetement-mural"]
+    `*[_type == "pattern" && !(_id in path("drafts.**")) && product->category->slug.current == "revetement-mural"
+      && product->slug.current in ["papier-peint-autocollant", "papier-peint-intisse"]]
       | order(code asc){
         _id, code, "family": family->slug.current, photos,
         "swatch": photos[!defined(caption) && isRender != true][0].asset->url
@@ -98,6 +96,8 @@ async function main() {
       '-I', 'scripts/media/poser-motif.py',
       join(ROOT, 'pieces', `${room}.png`), swatch, out,
       '--mode', mode, '--le', String(TILE_BY_FAMILY[fam] ?? 0.6),
+      ...(MIRROR_FAMILIES.has(fam) ? ['--miroir', '--recadrage', '0.12'] : []),
+      ...(CROP_FAMILIES.has(fam) ? ['--recadrage', '0.08'] : []),
     ], { stdio: 'inherit' })
 
     if (SEND) {
