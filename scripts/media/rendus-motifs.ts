@@ -1,4 +1,7 @@
 /**
+ * ⚠️ MIS DE CÔTÉ le 2026-12-08 : la boutique fournit désormais ses rendus (IA) avec
+ * la photo réelle de chaque motif. Ne plus lancer ce script (il recréerait des rendus).
+ *
  * Rendus « mise en situation » pour tous les motifs muraux : chaque motif est posé
  * sur le mur d'une pièce décorée (media-source/pieces, générées une fois par IA),
  * puis le rendu devient la 1re photo du motif (le motif seul passe en 2e).
