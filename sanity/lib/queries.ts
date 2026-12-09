@@ -35,6 +35,7 @@ const PRODUCT_CARD = /* groq */ `
   shortDescription,
   dimensions,
   "features": coalesce(features, []),
+  "familyLabel": coalesce(familyLabel, "Famille"),
   "mainImage": mainImage{${IMAGE}},
   "patternCount": count(*[_type == "pattern" && product._ref == ^._id])
 `
@@ -313,7 +314,8 @@ export const PATTERN_PAGE_QUERY = defineQuery(`
       "features": coalesce(features, []),
       "category": category->{title, "slug": slug.current}
     },
-    "similar": *[_type == "pattern" && family._ref == ^.family._ref && _id != ^._id && availability != "epuise"]
+    "similar": *[_type == "pattern" && product._ref == ^.product._ref && _id != ^._id && availability != "epuise"
+      && (!defined(^.family) || family._ref == ^.family._ref)]
       | order(code asc)[0...8]{ ${PATTERN_CARD} }
   }
 `)

@@ -30,6 +30,8 @@ interface Props {
   product: PurchaseProduct & { slug: string; categorySlug: string }
   families: { slug: string; title: string; count: number }[]
   patterns: BrowserPattern[]
+  /** Nom du filtre (« Famille » par défaut, « Taille » pour les tableaux…). */
+  familyLabel?: string
 }
 
 const PAGE_SIZE = 40
@@ -40,7 +42,7 @@ const ALL = 'tous'
  * Le filtre est reflété dans l'URL (?famille=marbre) pour le partage,
  * sans être lu côté serveur (la page reste statique).
  */
-export function PatternBrowser({ product, families, patterns }: Props) {
+export function PatternBrowser({ product, families, patterns, familyLabel = 'Famille' }: Props) {
   // Famille filtrée dans l'URL (?famille=marbre) ; motif ouvert = adresse de sa page.
   const { search, update } = useUrlState()
   const requested = search.get('famille')
@@ -80,7 +82,7 @@ export function PatternBrowser({ product, families, patterns }: Props) {
 
       {families.length > 1 && (
         <FilterSelect
-          label="Famille"
+          label={familyLabel}
           className="mt-4 inline-block"
           value={family}
           onChange={chooseFamily}

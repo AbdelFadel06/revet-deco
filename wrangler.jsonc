@@ -17,6 +17,15 @@
 			"service": "revet-deco"
 		}
 	],
+	// Cache des pages (OpenNext) : pages construites dans KV, invalidation par tags dans D1.
+	"kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "80c69bf959734e498cd5eeae25c0bd17" }],
+	"d1_databases": [
+		{
+			"binding": "NEXT_TAG_CACHE_D1",
+			"database_name": "revet-deco-tag-cache",
+			"database_id": "a7c83f37-5104-4447-b15e-6086a4a95e55"
+		}
+	],
 	"observability": { "enabled": true }
 	// Plus tard (cache persistant, recommandé) : créer le bucket R2 « revet-deco-cache » puis ajouter :
 	// "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "revet-deco-cache" }]

@@ -25,6 +25,7 @@ export interface CategoryProduct {
   priceRange: { min?: number | null; max?: number | null } | null
   features: string[]
   hasPatterns: boolean
+  familyLabel: string
   image: SanityImageData | null
   patterns: (BrowserPattern & { familyTitle: string | null })[]
 }
@@ -123,7 +124,7 @@ export function CategoryBrowser({ products, categoryPath }: { products: Category
         />
         {families.length > 1 && (
           <FilterSelect
-            label="Famille"
+            label={activeProduct?.familyLabel ?? 'Famille'}
             variant="outline"
             className="min-w-0 flex-1 sm:max-w-xs sm:flex-none"
             value={activeFamily ?? ''}

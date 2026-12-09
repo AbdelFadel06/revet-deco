@@ -66,12 +66,12 @@ export function CartView({ shopName, whatsappNumber }: Props) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl flex flex-col items-center border border-gold-200 bg-cream-50 px-6 py-16 text-center">
-        <p className="font-serif text-3xl text-brown-900">Votre panier est vide</p>
-        <p className="mt-2 max-w-sm text-brown-700">Parcourez nos motifs et ajoutez ceux qui vous plaisent.</p>
+      <div>
+        <p className="text-lg font-medium text-brown-900">Votre panier est vide.</p>
+        <p className="mt-1 max-w-md text-brown-700">Parcourez notre catalogue et redonnez vie et éclat à vos espaces.</p>
         <Link
           href="/"
-          className="rounded-xl mt-8 inline-flex min-h-12 items-center bg-brown-900 px-6 font-semibold text-gold-200 transition hover:bg-brown-700"
+          className="rounded-xl mt-6 inline-flex min-h-12 items-center bg-brown-900 px-6 font-semibold text-gold-200 transition hover:bg-brown-700"
         >
           Voir le catalogue
         </Link>
@@ -114,6 +114,7 @@ export function CartView({ shopName, whatsappNumber }: Props) {
 
   return (
     <>
+      <p className="-mt-14 mb-8 text-brown-700 sm:-mt-[4.5rem]">Vérifiez votre sélection, puis envoyez-la sur WhatsApp en un geste.</p>
       <div
         className={`grid gap-6 pb-32 lg:grid-cols-[1fr_23rem] lg:gap-10 lg:pb-0 ${pending ? 'opacity-70 transition-opacity' : ''}`}
         aria-busy={pending}

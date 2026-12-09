@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { ChevronRightIcon, CloseIcon, MenuIcon, PhoneIcon, SearchIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
+import { ChevronRightIcon, PhoneIcon, SearchIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/icons'
 import { BrandMark } from '@/components/ui/BrandMark'
 import { formatBeninPhone } from '@/lib/format'
 import { CartButton } from './CartButton'
@@ -114,7 +114,7 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
             aria-expanded={menuOpen}
             aria-controls="menu-mobile"
           >
-            <MenuIcon />
+            <BurgerIcon />
           </button>
         </div>
       </div>
@@ -125,8 +125,27 @@ export function HeaderBar({ shopName, links, contact }: { shopName: string; link
   )
 }
 
-/** Durée de l'animation d'ouverture / fermeture du menu (ms), alignée sur duration-[420ms]. */
-const MENU_DURATION = 420
+/** Durée de l'animation d'ouverture / fermeture du menu (ms), alignée sur duration-300. */
+const MENU_DURATION = 300
+
+/**
+ * Trois traits qui forment la croix (avec un demi-tour) quand le menu est ouvert,
+ * c'est-à-dire quand un parent `group` porte data-state="open". Hors du menu, burger simple.
+ */
+function BurgerIcon() {
+  const bar =
+    'absolute left-0 h-0.5 w-6 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none'
+  return (
+    <span
+      aria-hidden
+      className="relative block size-6 transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+    >
+      <span className={`${bar} top-[5px] group-data-[state=open]:translate-y-[6px] group-data-[state=open]:rotate-45`} />
+      <span className={`${bar} top-[11px] transition-[transform,opacity] group-data-[state=open]:scale-x-0 group-data-[state=open]:opacity-0`} />
+      <span className={`${bar} top-[17px] group-data-[state=open]:-translate-y-[6px] group-data-[state=open]:-rotate-45`} />
+    </span>
+  )
+}
 
 export interface MenuContact {
   /** Numéro au format 229XXXXXXXXXX */
@@ -136,8 +155,9 @@ export interface MenuContact {
 }
 
 /**
- * Menu latéral mobile aux couleurs de la marque (brun espresso, or, crème) :
- * catégories en accordéon avec leurs produits, puis un bloc contact en bas.
+ * Menu mobile qui descend du haut sur toute la largeur (2026-12-09) : fond brun espresso,
+ * texte crème presque blanc (meilleur contraste), accents or ; catégories en accordéon
+ * avec leurs produits, puis un bloc contact en bas.
  */
 function MobileMenu({
   open,
@@ -173,6 +193,7 @@ function MobileMenu({
       // ferait défiler la modale pour le montrer (le panneau partait trop loin puis
       // revenait). overflow: clip l'en empêche ; on remet aussi le défilement à zéro.
       d.scrollLeft = 0
+      d.scrollTop = 0
       let raf2 = 0
       const raf1 = requestAnimationFrame(() => {
         raf2 = requestAnimationFrame(() => (d.dataset.state = 'open'))
@@ -188,11 +209,11 @@ function MobileMenu({
   }, [open])
 
   const phone = contact.whatsappNumber
-  const contactLink = 'flex min-h-11 items-center gap-3 text-sm text-cream-50/85 transition hover:text-gold-400'
+  const contactLink = 'flex min-h-11 items-center gap-3 text-sm text-cream-50/90 transition hover:text-gold-400'
   // Apparition en cascade des éléments à l'ouverture (rien à la fermeture).
-  const stagger = (i: number) => ({ '--d': `${140 + i * 45}ms` }) as CSSProperties
+  const stagger = (i: number) => ({ '--d': `${150 + i * 50}ms` }) as CSSProperties
   const item =
-    'translate-y-2 opacity-0 transition duration-500 ease-out group-data-[state=open]:translate-y-0 group-data-[state=open]:opacity-100 group-data-[state=open]:[transition-delay:var(--d)] motion-reduce:transition-none'
+    '-translate-y-3 opacity-0 transition duration-500 ease-out group-data-[state=open]:translate-y-0 group-data-[state=open]:opacity-100 group-data-[state=open]:[transition-delay:var(--d)] motion-reduce:transition-none'
 
   return (
     <dialog
@@ -212,29 +233,21 @@ function MobileMenu({
       <div
         aria-hidden
         onClick={onClose}
-        className="absolute inset-0 bg-ink-900/60 opacity-0 backdrop-blur-sm transition-opacity duration-[420ms] ease-out group-data-[state=open]:opacity-100 motion-reduce:transition-none"
+        className="absolute inset-0 bg-ink-900/45 opacity-0 transition-opacity duration-300 ease-out group-data-[state=open]:opacity-100 motion-reduce:transition-none"
       />
-      {/* Panneau qui glisse depuis la droite (côté burger) */}
-      <div className="absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] translate-x-full flex-col overflow-clip bg-brown-900 text-cream-50 shadow-2xl transition-transform duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[state=open]:translate-x-0 motion-reduce:transition-none">
-        {/* En-tête du panneau */}
-        <div className="flex h-16 shrink-0 items-center justify-between px-5">
+      {/* Panneau plein écran qui descend du haut */}
+      <div className="absolute inset-0 flex -translate-y-full flex-col overflow-clip bg-brown-900 text-cream-50 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:translate-y-0 motion-reduce:transition-none">
+        {/* En-tête du panneau (le bouton croix est posé au-dessus, à la place du burger) */}
+        <div className="flex h-16 shrink-0 items-center px-4 sm:px-6">
           <span className="flex items-center gap-2.5 text-gold-400">
             <BrandMark variant="monogramme" className="h-10" />
             <BrandMark variant="nom" className="h-[1.1rem]" label={shopName} />
           </span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl -mr-2 flex size-11 items-center justify-center text-gold-400 transition hover:bg-white/5"
-            aria-label="Fermer le menu"
-          >
-            <CloseIcon />
-          </button>
         </div>
         <div className="mx-5 h-px bg-gold-400/40" aria-hidden />
 
         {/* Catégories */}
-        <nav aria-label="Catégories" className="flex-1 overflow-y-auto px-5 pb-6 pt-5">
+        <nav aria-label="Catégories" className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-4">
           <p className={`text-[0.7rem] uppercase tracking-[0.3em] text-gold-400 ${item}`} style={stagger(0)}>
             Nos univers
           </p>
@@ -246,13 +259,13 @@ function MobileMenu({
                   <span className={`block font-serif text-2xl leading-tight ${current ? 'text-gold-400' : 'text-cream-50'}`}>
                     {l.label}
                   </span>
-                  {l.label !== l.title && <span className="block text-xs text-cream-50/55">{l.title}</span>}
+                  {l.label !== l.title && <span className="block text-xs text-cream-50/70">{l.title}</span>}
                 </span>
               )
               // Catégorie sans produit : simple lien.
               if (!l.children?.length) {
                 return (
-                  <li key={l.href} className={`border-b border-white/10 ${item}`} style={stagger(i + 1)}>
+                  <li key={l.href} className={`border-b border-white/15 ${item}`} style={stagger(i + 1)}>
                     <Link href={l.href} onClick={onClose} className="flex min-h-16 items-center justify-between gap-3 py-2">
                       {heading}
                       <ChevronRightIcon className="size-5 shrink-0 text-gold-400" />
@@ -264,7 +277,7 @@ function MobileMenu({
               const isOpen = expanded === l.href
               const panelId = `sous-menu-${i}`
               return (
-                <li key={l.href} className={`border-b border-white/10 ${item}`} style={stagger(i + 1)}>
+                <li key={l.href} className={`border-b border-white/15 ${item}`} style={stagger(i + 1)}>
                   <button
                     type="button"
                     onClick={() => setExpanded(isOpen ? null : l.href)}
@@ -284,14 +297,14 @@ function MobileMenu({
                       isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}
                   >
-                    <ul className="ml-1 overflow-hidden border-l border-gold-400/40 pl-4">
+                    <ul className="ml-1 overflow-hidden border-l-2 border-gold-400/50 pl-4">
                       {l.children.map((c) => (
                         <li key={c.href}>
                           <Link
                             href={c.href}
                             onClick={onClose}
                             aria-current={pathname === c.href ? 'page' : undefined}
-                            className="flex min-h-11 items-center text-[0.95rem] text-cream-50/80 transition hover:text-gold-400 aria-[current=page]:font-semibold aria-[current=page]:text-gold-400"
+                            className="flex min-h-11 items-center text-[0.95rem] text-cream-50/90 transition hover:text-gold-400 aria-[current=page]:font-semibold aria-[current=page]:text-gold-400"
                           >
                             {c.label}
                           </Link>
@@ -301,7 +314,7 @@ function MobileMenu({
                         <Link
                           href={l.href}
                           onClick={onClose}
-                          className="flex min-h-11 items-center gap-1 text-sm font-medium text-gold-400"
+                          className="flex min-h-11 items-center gap-1 text-sm font-semibold text-gold-400"
                         >
                           Tout voir <ChevronRightIcon className="size-4" />
                         </Link>
@@ -316,7 +329,7 @@ function MobileMenu({
 
         {/* Contact */}
         {(phone || contact.tiktok) && (
-          <div style={stagger(links.length + 1)} className={`${item} shrink-0 border-t border-white/10 bg-ink-900/25 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4`}>
+          <div style={stagger(links.length + 1)} className={`${item} shrink-0 border-t border-white/15 bg-ink-900/25 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4`}>
             <p className="text-[0.7rem] uppercase tracking-[0.3em] text-gold-400">Contact</p>
             <ul className="mt-1">
               {phone && (
@@ -344,9 +357,23 @@ function MobileMenu({
                 </li>
               )}
             </ul>
-            {contact.tagline && <p className="mt-2 font-serif text-sm italic text-cream-50/50">{contact.tagline}</p>}
+            {contact.tagline && <p className="mt-2 font-serif text-sm italic text-cream-50/60">{contact.tagline}</p>}
           </div>
         )}
+      </div>
+
+      {/* Bouton fixe, exactement à la place du burger de l'en-tête : le burger se change en croix */}
+      <div className="pointer-events-none absolute inset-x-0 top-0">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-end px-4 sm:px-6">
+          <button
+            type="button"
+            onClick={onClose}
+            className="pointer-events-auto rounded-xl -mr-2 flex size-11 items-center justify-center text-gold-400 transition active:scale-90 hover:bg-white/5"
+            aria-label="Fermer le menu"
+          >
+            <BurgerIcon />
+          </button>
+        </div>
       </div>
     </dialog>
   )

@@ -49,6 +49,7 @@ async function CategoryContent({ params }: { params: PageProps<'/[category]'>['p
         priceRange: p.priceRange,
         features: p.features,
         hasPatterns: p.hasPatterns,
+        familyLabel: p.familyLabel,
         image: p.mainImage,
         patterns: p.patterns
           .filter((pat): pat is typeof pat & { code: string } => Boolean(pat.code))

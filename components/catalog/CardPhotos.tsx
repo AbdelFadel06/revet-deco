@@ -66,8 +66,9 @@ export function CardPhotos({
               aspect={ratio}
               sizes={sizes}
               className={imgClass}
-              // La 2e photo est prête pour le survol ; les suivantes attendent.
-              loading={i <= 1 ? 'eager' : 'lazy'}
+              // Toutes en différé : le navigateur ne charge que les cartes proches de l'écran
+              // (la 2e photo, juste à côté dans le carrousel, arrive avec la 1re).
+              loading="lazy"
             />
           </div>
         ))}

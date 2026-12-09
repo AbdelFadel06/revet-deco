@@ -1435,6 +1435,13 @@
         },
         "optional": true
       },
+      "familyLabel": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "hasPatterns": {
         "type": "objectAttribute",
         "value": {

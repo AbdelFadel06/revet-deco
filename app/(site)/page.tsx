@@ -70,8 +70,9 @@ export default async function HomePage() {
           </h2>
           <div className="mx-auto mt-2 h-px w-16 bg-gold-400" />
           <div className="mx-auto mt-8 grid max-w-6xl lg:max-w-none grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+            {/* Mobile : la 1re en pleine largeur, puis 2 par ligne ; si une carte reste seule à la fin, pleine largeur aussi. */}
             {categories.map((c, i) => (
-              <CategoryCard key={c._id} category={c} wideOnMobile={i === 0} />
+              <CategoryCard key={c._id} category={c} wideOnMobile={i === 0 || (categories.length % 2 === 0 && i === categories.length - 1)} />
             ))}
           </div>
         </section>

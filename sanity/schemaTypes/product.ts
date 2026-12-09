@@ -55,6 +55,14 @@ export const product = defineType({
       of: [defineArrayMember({ type: 'block' })],
     }),
     defineField({
+      name: 'familyLabel',
+      title: 'Nom du filtre des familles',
+      type: 'string',
+      group: 'contenu',
+      description: 'Ex. : « Taille » pour les tableaux. Laisser vide pour « Famille ».',
+      hidden: ({ document }) => !document?.hasPatterns,
+    }),
+    defineField({
       name: 'hasPatterns',
       title: 'Ce produit existe en plusieurs motifs',
       type: 'boolean',

@@ -26,6 +26,8 @@ export async function sanityFetch<const Query extends string>({
   tags: ContentTag[]
 }): Promise<ClientReturn<Query, unknown>> {
   return client.fetch<ClientReturn<Query, unknown>>(query, params, {
-    next: { tags, revalidate: process.env.NODE_ENV === 'development' ? 5 : false },
+    // Production : le webhook Sanity invalide tout de suite ; filet de sécurité d'une heure
+    // si une notification se perd (cache KV/D1 sur Cloudflare depuis le 2026-12-09).
+    next: { tags, revalidate: process.env.NODE_ENV === 'development' ? 5 : 3600 },
   })
 }

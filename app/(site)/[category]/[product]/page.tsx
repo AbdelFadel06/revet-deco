@@ -146,6 +146,7 @@ async function ProductContent({ params }: { params: PageProps<'/[category]/[prod
           }}
           families={families}
           patterns={patterns}
+          familyLabel={data.familyLabel}
         />
       )}
 
